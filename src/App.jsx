@@ -1,18 +1,10 @@
-import { BrowserRouter, StaticRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, StaticRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { SiteLayout } from './components/layout/SiteLayout'
-import HomePage from './pages/HomePage'
 import AboutPage from './pages/AboutPage'
-import ProjectsPage from './pages/ProjectsPage'
-import ExperiencePage from './pages/ExperiencePage'
+import HomePage from './pages/HomePage'
 import NotFoundPage from './pages/NotFoundPage'
-import { routes, notFoundRoute } from './routes'
-
-const pages = {
-  home: HomePage,
-  about: AboutPage,
-  projects: ProjectsPage,
-  experience: ExperiencePage,
-}
+import ProjectPage from './pages/ProjectPage'
+import { redirects, routes } from './routes'
 
 export default function App({ serverLocation }) {
   const Router = serverLocation ? StaticRouter : BrowserRouter
@@ -21,13 +13,14 @@ export default function App({ serverLocation }) {
       <Routes>
         <Route element={<SiteLayout />}>
           {routes.map(({ id, path }) => {
-            const Page = pages[id]
-            return (
-              <Route key={id} path={path} caseSensitive element={<Page />} />
-            )
+            const Page = id === 'home' ? HomePage : id === 'about' ? AboutPage : ProjectPage
+            return <Route key={path} path={path} caseSensitive element={<Page />} />
           })}
-          <Route path={notFoundRoute.path} element={<NotFoundPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
+        {Object.entries(redirects).map(([from, to]) => (
+          <Route key={from} path={from} caseSensitive element={<Navigate replace to={to} />} />
+        ))}
       </Routes>
     </Router>
   )

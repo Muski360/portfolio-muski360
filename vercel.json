@@ -1,4 +1,9 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/projetos", "destination": "/#projetos", "permanent": true },
+    { "source": "/experiencias", "destination": "/sobre#formacao", "permanent": true },
+    { "source": "/en/projects", "destination": "/en#projects", "permanent": true }
+  ]
 }

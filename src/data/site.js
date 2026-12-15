@@ -1,5 +1,5 @@
-export const siteOrigin = 'https://muski360.dev'
-export const email = 'mailto:murilodovigo@gmail.com'
+export const siteOrigin = 'https://portfolio-muski360.muski.workers.dev'
+export const email = 'murilodovigo@gmail.com'
 export const github = 'https://github.com/Muski360'
-export const linkedin =
-  'https://www.linkedin.com/in/murilo-dovigo-bastos-36b7a537a/'
+export const linkedin = 'https://www.linkedin.com/in/mudbastos/'
+export const cv = '/murilo-dovigo-cv-pt.pdf'

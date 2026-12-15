@@ -1,131 +1,70 @@
-import { useEffect, useLayoutEffect, useRef } from 'react'
-import { useLenis } from 'lenis/react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { useRef, useLayoutEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { usePage } from '../../hooks/usePage'
 import { Brand } from './Brand'
-import { Arrow } from '../ui/Arrow'
 import { MotionControl } from '../motion/MotionControl'
-import { email } from '../../data/site'
-import { navigation } from '../../routes'
+import { Arrow } from '../ui/Arrow'
+
+function Navigation({ close }) {
+  const { en, route, projects, about, section } = usePage()
+  const { hash } = useLocation()
+  const active = hash === '#' + section('contact') ? 'contact'
+    : route.id === 'about' ? 'about' : route.project || hash === '#' + section('projects') ? 'projects' : ''
+  return (
+    <nav className="main-nav" aria-label={en ? 'Main' : 'Principal'}>
+      <Link to={projects} aria-current={active === 'projects' ? 'location' : undefined} onClick={close}>
+        {en ? 'Projects' : 'Projetos'}
+      </Link>
+      <Link to={about} aria-current={active === 'about' ? 'page' : undefined} onClick={close}>
+        {en ? 'About' : 'Sobre'}
+      </Link>
+      <Link to={'#' + section('contact')} aria-current={active === 'contact' ? 'location' : undefined} onClick={close}>
+        {en ? 'Contact' : 'Contato'} <Arrow diagonal />
+      </Link>
+    </nav>
+  )
+}
 
 export function SiteHeader() {
-  const dialogRef = useRef(null)
-  const previousOverflow = useRef(null)
-  const location = useLocation()
-  const lenis = useLenis()
-  const closeMenu = () => dialogRef.current?.close()
-  const openMenu = () => {
-    if (dialogRef.current.open) return
-    lenis?.stop()
-    previousOverflow.current = document.body.style.overflow
-    dialogRef.current.showModal()
-    document.body.style.overflow = 'hidden'
-  }
-
-  // Back/forward navigation can change the route while the dialog is open.
-  // Release the modal before the new route receives keyboard focus.
+  const { en, alternate, home } = usePage()
+  const { key } = useLocation()
+  const menu = useRef(null)
+  const close = () => menu.current.close()
   useLayoutEffect(() => {
-    dialogRef.current?.close()
-  }, [location.key])
-
-  useEffect(() => {
-    if (!lenis) return
-    const dialog = dialogRef.current
-    if (dialog.open) lenis.stop()
-    const resume = () => lenis.start()
-    dialog.addEventListener('close', resume)
-    return () => dialog.removeEventListener('close', resume)
-  }, [lenis])
-
-  useEffect(() => {
-    const dialog = dialogRef.current
-    const unlock = () => {
-      if (previousOverflow.current === null) return
-      document.body.style.overflow = previousOverflow.current
-      previousOverflow.current = null
-    }
-    dialog.addEventListener('close', unlock)
-    return () => {
-      dialog.removeEventListener('close', unlock)
-      unlock()
-    }
-  }, [])
-
+    menu.current.close()
+    const desktop = matchMedia('(min-width: 761px)')
+    desktop.addEventListener('change', close)
+    return () => desktop.removeEventListener('change', close)
+  }, [key])
   return (
-    <>
-      <header className="site-header">
-        <Brand />
-        <nav className="desktop-nav" aria-label="Navegação principal">
-          {navigation.map(({ path: to, title: label }) => (
-            <NavLink key={to} to={to}>
-              {label}
-            </NavLink>
-          ))}
-          <a className="header-contact" href={email}>
-            Vamos conversar <Arrow diagonal />
-          </a>
+    <header className="site-header wrap">
+      <Brand />
+      <Navigation />
+      <div className="header-controls">
+        <nav className="language" aria-label={en ? 'Language' : 'Idioma'}>
+          {['pt', 'en'].map(l => {
+            const label = l === 'en' ? 'English' : 'Português'
+            return (l === 'en') === en
+              ? <span key={l} aria-current="true" lang={l} aria-label={label}>{l.toUpperCase()}</span>
+              : <Link key={l} to={alternate} hrefLang={l} lang={l} aria-label={label}>{l.toUpperCase()}</Link>
+          })}
         </nav>
-        <div className="header-controls">
-          <MotionControl />
-          <button
-            className="menu-toggle"
-            type="button"
-            aria-haspopup="dialog"
-            aria-controls="site-menu"
-            onClick={() => {
-              openMenu()
-            }}
-          >
-            Menu <span>+</span>
+        <MotionControl />
+        <button className="icon-button menu-toggle" aria-controls="menu" aria-haspopup="dialog"
+          aria-label={en ? 'Open menu' : 'Abrir menu'} onClick={() => menu.current.showModal()}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 8h22M1 16h22" stroke="currentColor" strokeWidth="2"/></svg>
+        </button>
+      </div>
+      <dialog id="menu" className="menu" ref={menu} aria-label="Menu"
+        onClick={e => { if (e.target === e.currentTarget) close() }}>
+        <div className="menu-head">
+          <Link onClick={close} to={home}>{en ? 'Home' : 'Início'}</Link>
+          <button className="icon-button" aria-label={en ? 'Close menu' : 'Fechar menu'} onClick={close}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16M20 4 4 20" stroke="currentColor" strokeWidth="2" /></svg>
           </button>
         </div>
-      </header>
-      <dialog
-        data-lenis-prevent
-        className="menu-dialog"
-        ref={dialogRef}
-        id="site-menu"
-        aria-label="Menu de navegação"
-        onClick={(event) => {
-          if (event.target === event.currentTarget) closeMenu()
-        }}
-      >
-        <div className="menu-top">
-          <span>MUSKI360 / ÍNDICE</span>
-          <button
-            type="button"
-            className="menu-close"
-            onClick={closeMenu}
-            autoFocus
-          >
-            Fechar <span>×</span>
-          </button>
-        </div>
-        <nav aria-label="Navegação mobile">
-          <Link to="/" onClick={closeMenu}>
-            <small>00</small>Início
-            <Arrow />
-          </Link>
-          {navigation.map(({ path: to, title: label }, index) => (
-            <NavLink key={to} to={to} onClick={closeMenu}>
-              <small>{String(index + 1).padStart(2, '0')}</small>
-              {label}
-              <Arrow />
-            </NavLink>
-          ))}
-        </nav>
-        <a className="menu-email" href={email} onClick={closeMenu}>
-          murilodovigo@gmail.com <Arrow diagonal />
-        </a>
-        <p>Americana, São Paulo · Brasil</p>
+        <Navigation close={close} />
       </dialog>
-      <nav className="fallback-nav" aria-label="Navegação sem JavaScript">
-        {navigation.map(({ path: to, title: label }) => (
-          <a key={to} href={to}>
-            {label}
-          </a>
-        ))}
-        <a href={email}>Contato ↗</a>
-      </nav>
-    </>
+    </header>
   )
 }

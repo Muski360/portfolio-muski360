@@ -2,7 +2,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { readFile, stat } from 'node:fs/promises'
 import { resolve, sep } from 'node:path'
-import { getRoute, routeFile } from './src/routes.js'
+import { getRoute, redirects, routeFile } from './src/routes.js'
 
 export default defineConfig({
   plugins: [
@@ -27,6 +27,10 @@ export default defineConfig({
           const cleanPath =
             pathname.replace(/\/+$/, '').replace(/\.html$/, '') || '/'
           const route = getRoute(cleanPath === '/index' ? '/' : cleanPath)
+          if (Object.hasOwn(redirects, cleanPath)) {
+            res.writeHead(301, { Location: redirects[cleanPath] })
+            return res.end()
+          }
           if (!route.noindex) {
             if (url.pathname !== route.path) {
               res.writeHead(307, { Location: `${route.path}${url.search}` })
@@ -36,8 +40,8 @@ export default defineConfig({
             return next()
           }
 
-          if (cleanPath === '/404' && url.pathname !== '/404') {
-            res.writeHead(307, { Location: `/404${url.search}` })
+          if (cleanPath === route.path && url.pathname !== route.path) {
+            res.writeHead(307, { Location: `${route.path}${url.search}` })
             return res.end()
           }
 

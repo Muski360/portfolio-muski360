@@ -1,36 +1,25 @@
-import { useSyncExternalStore } from 'react'
-import { Outlet, useLinkClickHandler, useLocation } from 'react-router-dom'
+import { Link, Outlet, useLocation } from 'react-router-dom'
 import { SiteHeader } from './SiteHeader'
 import { SiteFooter } from './SiteFooter'
 import { RouteEffects } from './RouteEffects'
 import { MotionProvider } from '../motion/MotionProvider'
-import { SmoothScroll } from '../motion/SmoothScroll'
-import { PageMotion } from '../motion/PageMotion'
-
-const subscribeReady = () => () => {}
-const clientReady = () => true
-const serverReady = () => false
+import { usePage } from '../../hooks/usePage'
 
 export function SiteLayout() {
-  const ready = useSyncExternalStore(subscribeReady, clientReady, serverReady)
-  const location = useLocation()
-  const skipToContent = useLinkClickHandler('#conteudo', {
-    state: { instantScroll: true },
-  })
-
+  const { route, en, section } = usePage()
+  const { pathname } = useLocation()
   return (
     <MotionProvider>
-      <SmoothScroll />
-      <div className="site-shell" data-ready={ready}>
-        <a className="skip-link" href="#conteudo" onClick={skipToContent}>
-          Pular para o conteúdo
-        </a>
+      <div id="top" className="site-shell">
+        <Link className="skip-link" to={'#' + section('main')}>
+          {en ? 'Skip to content' : 'Pular para o conteúdo'}
+        </Link>
         <SiteHeader />
         <RouteEffects />
-        <PageMotion key={location.pathname}>
+        <main key={route.id} id={section('main')} tabIndex={-1}>
           <Outlet />
-        </PageMotion>
-        <SiteFooter />
+        </main>
+        <SiteFooter key={pathname} />
       </div>
     </MotionProvider>
   )

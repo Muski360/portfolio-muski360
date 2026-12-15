@@ -1,104 +1,62 @@
-import { useEffect, useEffectEvent, useLayoutEffect, useRef } from 'react'
-import { useLenis } from 'lenis/react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useLocation, useNavigationType } from 'react-router-dom'
-import { getRoute, pageTitle } from '../../routes'
-import { siteOrigin } from '../../data/site'
-import { useMotion } from '../../hooks/useMotion'
+import { language, metadata, pageTitle, person } from '../../routes'
+import { usePage } from '../../hooks/usePage'
 
-function RouteMeta() {
-  const { pathname } = useLocation()
-  const route = getRoute(pathname)
-  useEffect(() => {
-    document.title = pageTitle(route)
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute('content', route.description)
-    let canonical = document.querySelector('link[rel="canonical"]')
-    let robots = document.querySelector('meta[name="robots"]')
-
-    if (route.noindex) {
-      canonical?.remove()
-      if (!robots) {
-        robots = document.createElement('meta')
-        robots.name = 'robots'
-        document.head.append(robots)
-      }
-      robots.content = 'noindex'
-    } else {
-      robots?.remove()
-      if (!canonical) {
-        canonical = document.createElement('link')
-        canonical.rel = 'canonical'
-        document.head.append(canonical)
-      }
-      canonical.href = `${siteOrigin}${route.path}`
-    }
-  }, [route])
-  return null
-}
-
-function RoutePosition() {
+export function RouteEffects() {
+  const { route } = usePage()
   const location = useLocation()
   const type = useNavigationType()
   const positions = useRef(new Map())
-  const previousLocation = useRef(null)
-  const lenis = useLenis()
-  const { paused } = useMotion()
-  const move = useEffectEvent((target, immediate) => {
-    if (lenis) {
-      // Cancel the previous route's inertia, even if the new target is equal
-      // to the current position after the browser clamps a shorter page.
-      lenis.stop()
-      lenis.start()
-      // The route can change height before ResizeObserver has run.
-      lenis.resize()
-      lenis.scrollTo(target, { immediate: immediate || paused, force: true })
-    } else if (target instanceof HTMLElement) {
-      target.scrollIntoView({
-        behavior: immediate || paused ? 'instant' : 'smooth',
-      })
-    } else window.scrollTo({ top: target, behavior: 'instant' })
-  })
-  useLayoutEffect(() => {
-    const previous = window.history.scrollRestoration
-    window.history.scrollRestoration = 'manual'
-    return () => {
-      window.history.scrollRestoration = previous
-    }
-  }, [])
-  useLayoutEffect(() => {
-    const key = location.key
-    const stored = positions.current
-    const changedPage = previousLocation.current?.pathname !== location.pathname
-    const target =
-      location.hash && document.getElementById(location.hash.slice(1))
-    if (type === 'POP' && stored.has(key)) move(stored.get(key), true)
-    else if (target)
-      move(target, changedPage || Boolean(location.state?.instantScroll))
-    else move(0, true)
-    if (target) target.focus({ preventScroll: true })
-    else if (previousLocation.current)
-      document.querySelector('main')?.focus({ preventScroll: true })
-    previousLocation.current = location
-    // Remember the reading position before a shorter route can clamp the page.
-    let lastScroll = window.scrollY
-    const remember = () => {
-      lastScroll = window.scrollY
-    }
-    window.addEventListener('scroll', remember, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', remember)
-      stored.set(key, lastScroll)
-    }
-  }, [location, type])
-  return null
-}
+  const previous = useRef(null)
 
-export function RouteEffects() {
-  return (
-    <>
-      <RouteMeta />
-      <RoutePosition />
-    </>
-  )
+  useLayoutEffect(() => {
+    document.documentElement.lang = language(route.lang)
+    document.title = pageTitle(route)
+    document.head.querySelectorAll('[data-page]').forEach(tag => tag.remove())
+    for (const attrs of metadata(route)) {
+      const tag = document.createElement(attrs.rel ? 'link' : 'meta')
+      for (const [key, value] of Object.entries(attrs)) tag.setAttribute(key, value)
+      tag.dataset.page = ''
+      document.head.append(tag)
+    }
+    if (!route.noindex) {
+      const script = document.createElement('script')
+      script.type = 'application/ld+json'
+      script.dataset.page = ''
+      script.text = person(route.lang)
+      document.head.append(script)
+    }
+  }, [route])
+
+  useEffect(() => {
+    const restoration = history.scrollRestoration
+    history.scrollRestoration = 'manual'
+    return () => { history.scrollRestoration = restoration }
+  }, [])
+
+  useLayoutEffect(() => {
+    const saved = positions.current
+    const last = previous.current
+    const target = location.hash && document.getElementById(location.hash.slice(1))
+    const restore = type === 'POP' && saved.has(location.key)
+    const samePage = last?.id === route.id && last?.lang !== route.lang
+    if (restore) window.scrollTo(0, saved.get(location.key))
+    else if (target) target.scrollIntoView()
+    else if (!samePage) window.scrollTo(0, 0)
+    if (target && !restore) target.focus({ preventScroll: true })
+    else if (last && !samePage && last !== route) document.querySelector('main')?.focus({ preventScroll: true })
+    if (last && last.id !== route.id && type === 'PUSH' && !target) {
+      document.querySelector('main')?.classList.add('enter-page')
+    }
+    previous.current = route
+    let y = window.scrollY
+    const record = () => { y = window.scrollY }
+    window.addEventListener('scroll', record, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', record)
+      saved.set(location.key, y)
+    }
+  }, [location, route, type])
+  return null
 }

@@ -1,25 +1,17 @@
 import { useMotion } from '../../hooks/useMotion'
+import { usePage } from '../../hooks/usePage'
 
 export function MotionControl() {
   const { paused, reduced, toggle } = useMotion()
+  const { en } = usePage()
   const label = reduced
-    ? 'Movimento reduzido pelo sistema'
-    : paused
-      ? 'Ativar movimento'
-      : 'Pausar movimento'
-
+    ? (en ? 'Reduced motion enabled by system' : 'Movimento reduzido pelo sistema')
+    : paused ? (en ? 'Enable motion' : 'Ativar movimento') : (en ? 'Pause motion' : 'Pausar movimento')
   return (
-    <button
-      className="motion-control"
-      type="button"
-      onClick={toggle}
-      disabled={reduced}
-      aria-label={label}
-      aria-pressed={paused}
-      title={label}
-    >
-      <svg viewBox="0 0 20 20" aria-hidden="true">
-        <path d={paused ? 'm7 4 9 6-9 6Z' : 'M6 4v12M13 4v12'} />
+    <button className="motion-control icon-button" type="button" onClick={toggle}
+      disabled={reduced} aria-label={label} title={label}>
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+        <path d={paused ? 'M7 4l13 8-13 8z' : 'M6 5h4v14H6zM14 5h4v14h-4z'} />
       </svg>
     </button>
   )

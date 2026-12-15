@@ -1,114 +1,64 @@
 import { Link } from 'react-router-dom'
 import { Portrait } from '../components/media/Portrait'
+import { Actions } from '../components/ui/Actions'
 import { Arrow } from '../components/ui/Arrow'
-import { SectionLabel } from '../components/ui/SectionLabel'
-import { skills } from '../data/profile'
+import { usePage } from '../hooks/usePage'
+import { courses, experiments } from '../data/profile'
 
-function StackSection() {
-  return (
-    <section className="stack-section section">
-      <div className="stack-layout">
-        <div className="stack-intro">
-          <h2 data-reveal="title">
-            DA INTERFACE
-            <br />
-            <span className="serif-word">ao sistema.</span>
-          </h2>
-          <Link className="small-link" to="/experiencias">
-            Acompanhe minha formação <Arrow />
-          </Link>
-        </div>
-        <div className="skill-list">
-          {skills.map(({ name, description, category }, index) => (
-            <div className="skill-row" key={name} data-reveal>
-              <span className="row-index">0{index + 1}</span>
-              <div>
-                <h3>{name}</h3>
-                <p>{description}</p>
-              </div>
-              <span className="skill-tag">{category}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
 export default function AboutPage() {
+  const { en, lang, section, projects } = usePage()
   return (
-    <main id="conteudo" tabIndex={-1}>
-      <section className="about-hero section">
-        <div className="about-hero-grid">
-          <div>
-            <h1 data-reveal="title">
-              CURIOSO
-              <br />
-              POR NATUREZA.
-              <br />
-              <span className="serif-word">Dev por escolha.</span>
-            </h1>
-            <p className="about-lead" data-reveal>
-              Sou Murilo Dovigo, tenho 17 anos e moro em Americana, São Paulo.
-              Estudo desenvolvimento de software e quero construir minha
-              carreira como Full Stack.
-            </p>
-            <Link className="small-link" to="#historia">
-              Minha história <span>↓</span>
-            </Link>
-          </div>
-          <figure className="about-portrait">
-            <Portrait priority />
-            <figcaption>MURILO DOVIGO</figcaption>
-          </figure>
+    <div className="wrap about">
+      <section className="about-hero" id={section('story')} tabIndex={-1}>
+        <div>
+          <h1 className="display">{en ? 'About me' : 'Sobre mim'}<span className="period" /></h1>
+          <p className="lead">{en
+            ? 'I’m Murilo Dovigo, a full-stack developer based in Americana, Brazil. You’ll find me on GitHub as Muski360.'
+            : 'Sou Murilo Dovigo, desenvolvedor full stack de Americana, SP. No GitHub, você me encontra como Muski360.'}</p>
+          <p>{en
+            ? 'In video editing, changing the order of two shots can change the whole story. That attention to sequence stayed with me when I started building software. Which API calls can run together? What should people see before they approve a prototype?'
+            : 'Na edição de vídeo, trocar duas cenas de lugar pode mudar a história inteira. Levei essa atenção à sequência para o desenvolvimento. Quais consultas podem rodar juntas? O que alguém precisa ver antes de aprovar um protótipo?'}</p>
+          <p>{en
+            ? 'I’m looking for my first professional role in software development and I’m open to freelance web projects. I speak Portuguese and have advanced English proficiency.'
+            : 'Busco minha primeira oportunidade profissional em desenvolvimento e aceito projetos web como freelancer. Falo português e tenho inglês avançado.'}</p>
+          <Actions />
+        </div>
+        <Portrait priority />
+      </section>
+      <section className="chapter" id={section('education')} tabIndex={-1}>
+        <h2>{en ? 'Education' : 'Formação'}</h2>
+        <div className="education">
+          <h3>{en ? 'Technical diploma in Systems Development' : 'Técnico em Desenvolvimento de Sistemas'}</h3>
+          <p>SENAI Americana · 2025–2026 · {en ? 'Completed' : 'Concluído'}</p>
+          <h3>{en ? 'High school' : 'Ensino médio'}</h3>
+          <p>SESI · 2024–2026</p>
+          <details>
+            <summary>{en ? 'Courses and certificates' : 'Cursos e certificados'}</summary>
+            <ul>{courses.map(([pt, english, org, code]) => (
+              <li key={pt}>
+                {code ? <a href={'https://cursos.alura.com.br/certificate/' + code}>{en ? english : pt} <Arrow diagonal /></a> : (en ? english : pt)}
+                <small>{org}</small>
+              </li>
+            ))}</ul>
+          </details>
         </div>
       </section>
-      <section className="story-section section" id="historia" tabIndex={-1}>
-        <SectionLabel>MINHA HISTÓRIA</SectionLabel>
-        <div className="story-layout">
-          <h2 data-reveal="title">
-            APRENDO
-            <br />
-            <span className="serif-word">construindo.</span>
-          </h2>
-          <div>
-            <p className="lead-copy">
-              Meu interesse por programação começou cedo, movido pela vontade de
-              entender o que existe por trás das interfaces. Hoje transformo
-              essa curiosidade em sites, sistemas, APIs e projetos acadêmicos.
-            </p>
-            <p>
-              No SENAI Americana, estudo diferentes etapas do desenvolvimento:
-              levantamento de requisitos, front-end, back-end, bancos de dados,
-              mobile e integração de sistemas. React e Spring Boot são as
-              tecnologias que mais quero aprofundar.
-            </p>
-            <p>
-              No tempo livre, exploro IA generativa, agentes e automação. Minha
-              experiência anterior com edição de vídeo também influencia meu
-              olhar para composição, ritmo e experiências digitais.
-            </p>
-          </div>
-        </div>
-        <div className="facts" data-reveal>
-          <div>
-            <span>17</span>
-            <p>ANOS</p>
-          </div>
-          <div>
-            <span>03/04</span>
-            <p>TERMOS NO SENAI</p>
-          </div>
-          <div>
-            <span>EN</span>
-            <p>INGLÊS AVANÇADO</p>
-          </div>
-          <div>
-            <span>FULL</span>
-            <p>STACK COMO OBJETIVO</p>
-          </div>
+      <section className="chapter" id={section('experiments')} tabIndex={-1}>
+        <h2>{en ? 'Experiments' : 'Experimentos'}</h2>
+        <div>
+          {experiments.map(item => (
+            <article key={item.name} className="experiment">
+              <h3>{item.name}</h3>
+              <p>{item[lang]}</p>
+              <div className="channels">
+                {item.site && <a href={item.site}>{en ? 'Try it' : 'Experimentar'} <Arrow diagonal /></a>}
+                <a href={item.repository}>GitHub <Arrow diagonal /></a>
+              </div>
+            </article>
+          ))}
+          <Link className="text-link" to={projects}>{en ? 'Selected work' : 'Projetos selecionados'} <Arrow /></Link>
         </div>
       </section>
-      <StackSection />
-    </main>
+    </div>
   )
 }

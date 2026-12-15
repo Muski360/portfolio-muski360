@@ -1,26 +1,14 @@
 import { Link } from 'react-router-dom'
-
-function DiskMark() {
-  return (
-    <svg className="disk-mark" viewBox="0 0 32 32" aria-hidden="true">
-      <path fill="currentColor" d="M2 2h24l4 4v24H2z" />
-      <path fill="var(--paper)" d="M8 2h15v11H8zM7 18h18v10H7z" />
-      <path fill="currentColor" d="M17 4h4v7h-4z" />
-    </svg>
-  )
-}
+import { usePage } from '../../hooks/usePage'
 
 export function Brand() {
+  const { home, en } = usePage()
   return (
-    <Link
-      className="brand"
-      to="/"
-      aria-label="MUSKI360 — Murilo Dovigo, início"
-    >
-      <DiskMark />
-      <span>
-        MUSKI360<sup>↗</sup>
-      </span>
+    <Link to={home} className="brand" aria-label={'Murilo Dovigo — ' + (en ? 'Home' : 'Início')}>
+      <svg viewBox="0 0 84 38" fill="currentColor" aria-hidden="true">
+        <path d="M0 36 8 2h13l3 18L35 2h13l-8 34H29l4-16-10 16h-6l-3-16-4 16z" />
+        <path fillRule="evenodd" d="M44 36 52 2h15C79 2 85 10 82 21 80 30 73 36 62 36zm14-10h5c4 0 7-2 8-7s-1-7-5-7h-5z" />
+      </svg>
     </Link>
   )
 }
