@@ -5,7 +5,7 @@ export const routes = [
     path: '/',
     title: 'Início',
     description:
-      'Portfólio de Murilo Dovigo, desenvolvedor Full Stack em formação com foco em React, Spring Boot e inteligência artificial.',
+      'Portfólio de Murilo Dovigo, formado em Desenvolvimento de Sistemas pelo SENAI, com foco em React, Spring Boot e inteligência artificial.',
   },
   {
     id: 'about',

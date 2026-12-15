@@ -1,6 +1,6 @@
-# Murilo Dovigo — Desenvolvedor Full Stack em formação
+# Murilo Dovigo — Desenvolvedor Full Stack
 
-> Portfólio pessoal de Murilo Dovigo, estudante de 17 anos do curso Técnico em Desenvolvimento de Sistemas no SENAI Americana.
+> Portfólio pessoal de Murilo Dovigo, formado em Desenvolvimento de Sistemas pelo SENAI Americana.
 
 ## Sobre
 
@@ -26,7 +26,7 @@ Murilo constrói sites, sistemas e aplicações enquanto desenvolve sua base com
 
 - [Página inicial](https://muski360.dev/): apresentação e visão geral do portfólio.
 - [Sobre](https://muski360.dev/sobre): perfil, história, tecnologias, interesses e contato.
-- [Projetos](https://muski360.dev/projetos): Mentup e outros estudos técnicos.
+- [Projetos](https://muski360.dev/projetos): Mentup, AutenticAI, Kernel e outros estudos técnicos.
 - [Experiências](https://muski360.dev/experiencias): formação acadêmica, prática e certificações.
 
 ## Contato

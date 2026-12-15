@@ -3,7 +3,7 @@
 <br />
 
 <p align="center">
-  <code>DESENVOLVEDOR EM FORMAÇÃO</code> &nbsp;•&nbsp; <code>AMERICANA, SP</code> &nbsp;•&nbsp; <code>360°</code>
+  <code>DESENVOLVEDOR FULL STACK</code> &nbsp;•&nbsp; <code>AMERICANA, SP</code> &nbsp;•&nbsp; <code>360°</code>
 </p>
 
 <br />
@@ -14,7 +14,7 @@
 
 # MURILO DOVIGO<span style="color:#f45b35;">.</span>
 <p align="center">
-  Desenvolvedor em formação aos 17 anos. Construo sistemas com React, Spring Boot e IA.
+  Formado em Desenvolvimento de Sistemas pelo SENAI. Construo sistemas com React, Spring Boot e IA.
 </p>
 
 <p align="center">
@@ -40,13 +40,13 @@
 <td width="32%" align="center" valign="middle">
   <img src="public/media/murilo-480.webp" width="100%" alt="Murilo Dovigo" style="max-width: 220px; border-radius: 4px;" />
   <br />
-  <sub><b>MURILO DOVIGO</b><br />17 anos, Americana SP</sub>
+  <sub><b>MURILO DOVIGO</b><br />Americana, SP</sub>
 </td>
 <td width="68%" valign="top">
 
 ### SOBRE MIM
 
-Tenho 17 anos e moro em Americana, São Paulo. Curso Técnico em Desenvolvimento de Sistemas no SENAI, no 3º termo.
+Moro em Americana, São Paulo. Sou formado em Desenvolvimento de Sistemas pelo SENAI.
 
 Meu foco une React no front-end e Java com Spring Boot no back-end. Crio aplicações completas com bancos relacionais, autenticação e regras de negócio.
 
@@ -58,9 +58,9 @@ Estudo inteligência artificial generativa e automação. Também aplico minha e
 
 <br />
 
-| 17 | 03 / 04 | EN | FULL STACK |
+| 2026 | 04 / 04 | EN | FULL STACK |
 | :---: | :---: | :---: | :---: |
-| **ANOS** | **TERMOS SENAI** | **INGLÊS AVANÇADO** | **OBJETIVO** |
+| **CONCLUSÃO** | **TERMOS SENAI** | **INGLÊS AVANÇADO** | **OBJETIVO** |
 
 ---
 

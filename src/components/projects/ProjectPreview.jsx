@@ -96,9 +96,11 @@ export function ProjectPreview({ project }) {
           ) : <img src={project.poster} alt={project.mediaAlt} width="1280" height="720" />}
           <div className="preview-caption">
             <p>{failed ? 'Vídeo indisponível. A imagem da interface continua disponível.' : project.category}</p>
-            <a href={project.repository} target="_blank" rel="noreferrer">
-              Ver código <Arrow diagonal />
-            </a>
+            {project.repository && (
+              <a href={project.repository} target="_blank" rel="noreferrer">
+                Ver código <Arrow diagonal />
+              </a>
+            )}
           </div>
         </div>
       </dialog>

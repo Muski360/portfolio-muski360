@@ -20,6 +20,9 @@
   margin-left: -0.015em;
   text-transform: uppercase;
 }
+#autenticai .project-title-row h2 {
+  font-size: min(15vw, 260px);
+}
 .project-title-row > p {
   font: 13px/1.5 var(--mono);
   padding-bottom: 12px;
@@ -66,6 +69,38 @@
   border-radius: 7px;
   overflow: hidden;
 }
+#autenticai .project-placeholder {
+  --ink: #102e44;
+}
+#kernel .project-placeholder {
+  --ink: #0a0a0a;
+}
+.project-screen.project-placeholder {
+  aspect-ratio: 16 / 9;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1.5vw;
+  background-color: var(--ink);
+  background-image: radial-gradient(#ffffff24 1px, transparent 1px);
+  background-size: 3% 5.333%;
+  color: var(--project-color);
+  box-shadow: 0.6vw 1.3vw 0 #24252040;
+}
+.project-placeholder svg {
+  width: 21%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+}
+.project-placeholder span {
+  font: 800 8vw/1 var(--display);
+  letter-spacing: -0.035em;
+}
+.project-placeholder p {
+  color: var(--paper);
+  font: clamp(12px, 1.1vw, 20px)/1.5 var(--mono);
+}
 .screen-bar {
   display: flex;
   justify-content: space-between;
@@ -93,7 +128,7 @@
   align-items: center;
   padding-top: 35px;
   padding-bottom: 50px;
-  border-top: 1px solid #a83a20;
+  border-top: 1px solid #24252055;
 }
 .project-number {
   font: 800 100px/0.8 var(--display);
@@ -106,10 +141,11 @@
   letter-spacing: -0.025em;
 }
 .tech-line {
-  font: 9px/1.7 var(--mono);
+  font: 12px/1.7 var(--mono);
   margin-top: 20px;
 }
-.project-summary .text-link {
+.project-links {
+  display: grid;
   justify-self: end;
   white-space: nowrap;
 }
@@ -385,7 +421,7 @@
     grid-template-columns: 65px 1fr;
     gap: 25px;
   }
-  .project-summary .text-link {
+  .project-links {
     grid-column: 2;
     justify-self: start;
   }
@@ -431,6 +467,9 @@
   .project-heading {
     padding-bottom: 22px;
     padding-top: 40px;
+  }
+  #autenticai .project-title-row h2 {
+    font-size: 20vw;
   }
   .project-title-row {
     flex-direction: column;
@@ -491,11 +530,10 @@
     font-size: 19px;
   }
   .tech-line {
-    font-size: 8px;
+    font-size: 11px;
     margin-top: 15px;
   }
-  .project-summary .text-link {
-    grid-column: 2;
+  .project-links .text-link {
     font-size: 13px;
   }
   .project-details {

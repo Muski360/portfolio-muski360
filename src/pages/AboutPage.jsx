@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useOutletContext } from 'react-router-dom'
 import { Portrait } from '../components/media/Portrait'
 import { Arrow } from '../components/ui/Arrow'
 import { SectionLabel } from '../components/ui/SectionLabel'
@@ -35,6 +35,8 @@ function StackSection() {
   )
 }
 export default function AboutPage() {
+  const { age } = useOutletContext()
+
   return (
     <main id="conteudo" tabIndex={-1}>
       <section className="about-hero section">
@@ -48,9 +50,9 @@ export default function AboutPage() {
               <span className="serif-word">Dev por escolha.</span>
             </h1>
             <p className="about-lead" data-reveal>
-              Sou Murilo Dovigo, tenho 17 anos e moro em Americana, São Paulo.
-              Estudo desenvolvimento de software e quero construir minha
-              carreira como Full Stack.
+              Sou Murilo Dovigo, tenho {age} anos e moro em Americana, São Paulo.
+              Sou formado em Desenvolvimento de Sistemas pelo SENAI e quero
+              seguir carreira como desenvolvedor full stack.
             </p>
             <Link className="small-link" to="#historia">
               Minha história <span>↓</span>
@@ -77,7 +79,7 @@ export default function AboutPage() {
               essa curiosidade em sites, sistemas, APIs e projetos acadêmicos.
             </p>
             <p>
-              No SENAI Americana, estudo diferentes etapas do desenvolvimento:
+              No SENAI Americana, estudei diferentes etapas do desenvolvimento:
               levantamento de requisitos, front-end, back-end, bancos de dados,
               mobile e integração de sistemas. React e Spring Boot são as
               tecnologias que mais quero aprofundar.
@@ -91,11 +93,11 @@ export default function AboutPage() {
         </div>
         <div className="facts" data-reveal>
           <div>
-            <span>17</span>
+            <span>{age}</span>
             <p>ANOS</p>
           </div>
           <div>
-            <span>03/04</span>
+            <span>04/04</span>
             <p>TERMOS NO SENAI</p>
           </div>
           <div>

@@ -5,7 +5,7 @@ import { Arrow } from '../ui/Arrow'
 import { email, github, linkedin } from '../../data/site'
 import { navigation } from '../../routes'
 
-export function SiteFooter() {
+export function SiteFooter({ year }) {
   const backToTop = useLinkClickHandler('#conteudo')
   return (
     <footer className="site-footer">
@@ -37,7 +37,7 @@ export function SiteFooter() {
       </div>
       <div className="footer-bottom">
         <Brand />
-        <span>© {new Date().getFullYear()} Murilo Dovigo</span>
+        <span>© {year} Murilo Dovigo</span>
         <a href="#conteudo" onClick={backToTop}>
           Voltar ao topo ↑
         </a>

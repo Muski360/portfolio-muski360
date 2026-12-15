@@ -9,27 +9,28 @@ export default function ExperiencePage() {
       <section className="experience-hero section">
         <div className="experience-hero-grid">
           <h1 data-reveal="title">
-            EM
+            MINHA
             <br />
             <span>FORMAÇÃO.</span>
           </h1>
           <div className="term-composition" data-reveal>
             <span className="eyebrow">SENAI / DESENVOLVIMENTO DE SISTEMAS</span>
             <span className="term-current">
-              03<span>/04</span>
+              04<span>/04</span>
             </span>
-            <div className="term-track" role="img" aria-label="3º de 4 termos">
+            <div className="term-track" role="img" aria-label="4 de 4 termos concluídos">
               <i data-reveal="rule" />
               <i data-reveal="rule" />
               <i data-reveal="rule" />
-              <i />
+              <i data-reveal="rule" />
             </div>
-            <span className="eyebrow">TERMOS / EM ANDAMENTO</span>
+            <span className="eyebrow">TERMOS / CURSO CONCLUÍDO</span>
           </div>
         </div>
         <p className="experience-lead" data-reveal>
-          Minha experiência vem da formação técnica, de projetos acadêmicos e da
-          experimentação. Ainda não tenho experiência profissional formal.
+          Sou formado em Desenvolvimento de Sistemas pelo SENAI Americana.
+          Desenvolvi projetos próprios e em equipe e busco minha primeira
+          oportunidade profissional na área.
         </p>
       </section>
       <section className="timeline-section section">
@@ -44,7 +45,7 @@ export default function ExperiencePage() {
           <article data-reveal>
             <span className="timeline-date">2025 — 2026</span>
             <div>
-              <p className="eyebrow">EM ANDAMENTO · 3º DE 4 TERMOS</p>
+              <p className="eyebrow">CONCLUÍDO EM 2026</p>
               <h3>Técnico em Desenvolvimento de Sistemas</h3>
               <strong>SENAI São Paulo · Americana</strong>
               <p>

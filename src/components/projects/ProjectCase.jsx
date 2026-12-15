@@ -21,7 +21,28 @@ export function ProjectCase({ project, index }) {
         {project.graphic === 'court' && (
           <div className="court-lines" aria-hidden="true" />
         )}
-        <ProjectPreview project={project} />
+        {project.video || project.poster ? (
+          <ProjectPreview project={project} />
+        ) : (
+          <div className="project-screen project-placeholder">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              {project.id === 'autenticai' ? (
+                <>
+                  <circle cx="60" cy="60" r="54" strokeDasharray="1 4.65" />
+                  <circle cx="60" cy="60" r="43" />
+                  <path d="m35 60 17 17 34-36" strokeWidth="9" />
+                </>
+              ) : (
+                <>
+                  <path d="M6 78 60 107 114 78M6 60 60 89 114 60" />
+                  <path d="M6 42 60 13 114 42 60 71Z" fill="currentColor" />
+                </>
+              )}
+            </svg>
+            <span aria-hidden="true">{project.name}</span>
+            <p>Vídeo em breve</p>
+          </div>
+        )}
       </div>
       <div className="project-summary section">
         <span className="project-number" aria-hidden="true">
@@ -31,9 +52,18 @@ export function ProjectCase({ project, index }) {
           <p>{project.description}</p>
           <div className="tech-line">{project.technologies.join(' · ')}</div>
         </div>
-        <TextLink href={project.repository} external>
-          Ver no GitHub
-        </TextLink>
+        <div className="project-links">
+          {project.website && (
+            <TextLink href={project.website} external>
+              Acessar site
+            </TextLink>
+          )}
+          {project.repository && (
+            <TextLink href={project.repository} external>
+              Ver no GitHub
+            </TextLink>
+          )}
+        </div>
       </div>
       <div className="project-details section">
         <div>

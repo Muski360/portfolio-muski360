@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useOutletContext } from 'react-router-dom'
 import { Film } from '../components/media/Film'
 import { Portrait } from '../components/media/Portrait'
 import { Arrow } from '../components/ui/Arrow'
@@ -38,12 +38,14 @@ function PortfolioOverview() {
   )
 }
 export default function HomePage() {
+  const { age } = useOutletContext()
+
   return (
     <main id="conteudo" tabIndex={-1}>
       <section className="home-hero" id="inicio">
         <div className="hero-overline">
           <span>
-            <i /> DESENVOLVEDOR EM FORMAÇÃO
+            <i /> DESENVOLVEDOR FULL STACK
           </span>
           <span>AMERICANA, SÃO PAULO — BRASIL</span>
         </div>
@@ -64,7 +66,7 @@ export default function HomePage() {
             <Arrow diagonal />
           </Link>
           <p>
-            Tenho 17 anos e construo sistemas, interfaces e experimentos
+            Tenho {age} anos e construo sistemas, interfaces e experimentos
             enquanto estudo React, Spring Boot e IA.
           </p>
           <Link
@@ -82,7 +84,7 @@ export default function HomePage() {
             <Portrait />
             <figcaption>
               <span>MURILO DOVIGO</span>
-              <span>17 ANOS / SP</span>
+              <span>{age} ANOS / SP</span>
             </figcaption>
           </figure>
           <div className="profile-copy">
@@ -99,7 +101,7 @@ export default function HomePage() {
             </p>
             <div className="profile-detail">
               <p>
-                Curso Técnico em Desenvolvimento de Sistemas no SENAI Americana.
+                Sou formado em Desenvolvimento de Sistemas pelo SENAI Americana.
                 Meu foco atual combina React no front-end e Java com Spring Boot
                 no back-end.
               </p>
@@ -108,7 +110,15 @@ export default function HomePage() {
                 ferramentas para criar produtos melhores.
               </p>
             </div>
-            <TextLink to="/sobre">Conheça minha história</TextLink>
+            <div className="profile-actions">
+              <TextLink to="/sobre">Conheça minha história</TextLink>
+              <a className="resume-download" href="/Murilo-Dovigo-Bastos-Curriculo.pdf" download>
+                Baixar currículo (PDF)
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
       </section>
