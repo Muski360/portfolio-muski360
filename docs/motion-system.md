@@ -1,4 +1,21 @@
-# Motion system — 28 September 2026
+# Motion system
+
+## MUSKI360 orbit — 15 December 2026
+
+The opening uses a full-height black hole behind the HTML heading. The
+prerendered picture selects a portrait or landscape WebP. Both are first
+frames of the same shader, rendered with zero time, zoom and pointer offset.
+The home page loads the WebGL 2 renderer only when motion is enabled.
+The static image remains available on context loss or initialization failure.
+
+Scroll position drives the approach without a pinned section. Fine pointers
+adjust the viewing angle on screens wider than 650 px. The renderer limits
+draws to 60 fps, reduces resolution after sustained slow frames, and suspends
+when the page is hidden or the canvas leaves the viewport. Global pause and
+reduced motion use the static image. Project videos still use their own
+playback controls.
+
+## Previous implementation — 28 September 2026
 
 The motion follows the portfolio's physical materials: the MUSKI360 disk,
 tilted photographic prints, the Mentup screen above its court, and the footer's

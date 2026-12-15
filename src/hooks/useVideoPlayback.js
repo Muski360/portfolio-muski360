@@ -6,7 +6,7 @@ export function useVideoPlayback(src, suspended = false) {
   const paused = motionPaused || suspended
   const videoRef = useRef(null)
   const frameRef = useRef(null)
-  const playback = useRef({ manual: false, attempt: 0, pendingSeek: null })
+  const playback = useRef({ manual: false, attempt: 0 })
   const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
   const [playing, setPlaying] = useState(false)
@@ -22,7 +22,7 @@ export function useVideoPlayback(src, suspended = false) {
     if (!video.getAttribute('src')) video.src = src
     const attempt = ++playback.current.attempt
     video.play()?.catch((error) => {
-      // A pause, seek, or unmount can abort an earlier play request.
+      // A pause or unmount can abort an earlier play request.
       if (attempt === playback.current.attempt && error.name !== 'AbortError')
         setPlaying(false)
     })
@@ -59,7 +59,6 @@ export function useVideoPlayback(src, suspended = false) {
   const resume = () => {
     if (paused || failed) return
     playback.current.manual = false
-    playback.current.pendingSeek = null
     // Keep play inside the user gesture; no effect cleanup interrupts it.
     play()
   }
@@ -67,26 +66,6 @@ export function useVideoPlayback(src, suspended = false) {
   const pause = () => {
     playback.current.manual = true
     stop()
-  }
-
-  const applyPendingSeek = () => {
-    const video = videoRef.current
-    const position = playback.current.pendingSeek
-    if (!video || position === null || !Number.isFinite(video.duration)) return
-    video.currentTime = position * Math.max(0, video.duration - 0.05)
-    playback.current.pendingSeek = null
-  }
-
-  const seek = (position) => {
-    const video = videoRef.current
-    if (!video || failed) return
-    pause()
-    playback.current.pendingSeek = position
-    if (!video.getAttribute('src')) {
-      video.src = src
-      video.load()
-    }
-    if (video.readyState >= 1) applyPendingSeek()
   }
 
   return {
@@ -98,7 +77,6 @@ export function useVideoPlayback(src, suspended = false) {
     playing,
     resume,
     pause,
-    seek,
     events: {
       onPlaying: () => {
         setReady(true)
@@ -106,8 +84,6 @@ export function useVideoPlayback(src, suspended = false) {
       },
       onPause: () => setPlaying(false),
       onLoadedData: () => setReady(true),
-      onLoadedMetadata: applyPendingSeek,
-      onSeeked: () => setReady(true),
       onError: () => setFailed(true),
     },
   }

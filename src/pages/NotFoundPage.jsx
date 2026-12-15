@@ -1,3 +1,4 @@
+import { OrbitMark } from '../components/layout/Brand'
 import { TextLink } from '../components/ui/TextLink'
 
 export default function NotFoundPage() {
@@ -6,13 +7,7 @@ export default function NotFoundPage() {
       <section className="not-found section">
         <div className="not-found-composition" aria-hidden="true">
           <span className="error-digit">4</span>
-          <img
-            src="/media/disk-original.webp"
-            alt=""
-            width="1280"
-            height="1280"
-            fetchPriority="high"
-          />
+          <OrbitMark />
           <span className="error-digit">4</span>
         </div>
         <div className="not-found-bottom" data-reveal>

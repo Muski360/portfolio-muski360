@@ -52,7 +52,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="site-header">
+      <header className="site-header" data-home={location.pathname === '/'}>
         <Brand />
         <nav className="desktop-nav" aria-label="Navegação principal">
           {navigation.map(({ path: to, title: label }) => (

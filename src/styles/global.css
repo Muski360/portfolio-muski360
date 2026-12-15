@@ -177,16 +177,6 @@ h2 .serif-word {
 .small-link .arrow {
   width: 18px;
 }
-.scroll-cue {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 24px;
-  font: 8px/1.5 var(--mono);
-}
-.scroll-cue span {
-  font: 42px var(--body);
-}
 .row-index {
   font: 10px var(--mono);
   color: var(--muted);
@@ -215,9 +205,6 @@ h2 .serif-word {
   }
 }
 @media (max-width: 900px) {
-  .scroll-cue {
-    display: none;
-  }
   .section {
     padding-block: 75px;
   }

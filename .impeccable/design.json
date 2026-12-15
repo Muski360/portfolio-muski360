@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T23:46:31Z",
+  "title": "Design System: MUSKI360",
+  "extensions": {
+    "colorMeta": {
+      "orange": {
+        "role": "primary",
+        "displayName": "Laranja orbital",
+        "canonical": "#f45b35",
+        "tonalRamp": [
+          "oklch(15% 0.04 35)",
+          "oklch(27% 0.08 35)",
+          "oklch(38% 0.13 35)",
+          "oklch(50% 0.17 35)",
+          "oklch(62% 0.2 35)",
+          "oklch(74% 0.15 35)",
+          "oklch(86% 0.08 35)",
+          "oklch(95% 0.025 35)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#eeece5",
+        "tonalRamp": [
+          "oklch(15% 0.004 90)",
+          "oklch(27% 0.008 90)",
+          "oklch(38% 0.012 90)",
+          "oklch(50% 0.015 90)",
+          "oklch(62% 0.015 90)",
+          "oklch(74% 0.013 90)",
+          "oklch(86% 0.012 90)",
+          "oklch(95% 0.009 90)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#242520",
+        "tonalRamp": [
+          "oklch(15% 0.004 110)",
+          "oklch(27% 0.008 110)",
+          "oklch(38% 0.012 110)",
+          "oklch(50% 0.015 110)",
+          "oklch(62% 0.015 110)",
+          "oklch(74% 0.013 110)",
+          "oklch(86% 0.012 110)",
+          "oklch(95% 0.009 110)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Cinza de apoio",
+        "canonical": "#5d5e55",
+        "tonalRamp": [
+          "oklch(15% 0.004 110)",
+          "oklch(27% 0.008 110)",
+          "oklch(38% 0.012 110)",
+          "oklch(50% 0.015 110)",
+          "oklch(62% 0.015 110)",
+          "oklch(74% 0.013 110)",
+          "oklch(86% 0.012 110)",
+          "oklch(95% 0.009 110)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Divisória",
+        "canonical": "#c8c7bf",
+        "tonalRamp": [
+          "oklch(15% 0.004 100)",
+          "oklch(27% 0.008 100)",
+          "oklch(38% 0.012 100)",
+          "oklch(50% 0.015 100)",
+          "oklch(62% 0.015 100)",
+          "oklch(74% 0.013 100)",
+          "oklch(86% 0.012 100)",
+          "oklch(95% 0.009 100)"
+        ]
+      },
+      "space": {
+        "role": "neutral",
+        "displayName": "Espaço",
+        "canonical": "#030303",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(27% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(86% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "ivory": {
+        "role": "neutral",
+        "displayName": "Marfim",
+        "canonical": "#f8f6f0",
+        "tonalRamp": [
+          "oklch(15% 0.004 90)",
+          "oklch(27% 0.008 90)",
+          "oklch(38% 0.012 90)",
+          "oklch(50% 0.015 90)",
+          "oklch(62% 0.015 90)",
+          "oklch(74% 0.013 90)",
+          "oklch(86% 0.012 90)",
+          "oklch(95% 0.009 90)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Nome",
+        "purpose": "Nome na abertura"
+      },
+      "headline": {
+        "displayName": "Título",
+        "purpose": "Títulos de seção"
+      },
+      "body": {
+        "displayName": "Texto",
+        "purpose": "Parágrafos"
+      },
+      "label": {
+        "displayName": "Rótulo",
+        "purpose": "Rótulos de seção"
+      }
+    },
+    "shadows": [
+      {
+        "name": "hero-name",
+        "value": "0 2px .1em #321000a3, 0 1px .035em #2609009c",
+        "purpose": "Contraste do nome sobre o gás."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Sublinhado dos links."
+      },
+      {
+        "name": "motion-fast",
+        "value": "180ms",
+        "purpose": "Cor dos controles."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "max-width-650",
+        "value": "650px"
+      },
+      {
+        "name": "max-width-900",
+        "value": "900px"
+      },
+      {
+        "name": "max-width-1200",
+        "value": "1200px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Nome",
+      "kind": "custom",
+      "refersTo": "hero-name",
+      "description": "Assinatura da abertura.",
+      "html": "<div class=\"ds-name\">MURILO DOVIGO<span>.</span></div>",
+      "css": ".ds-name{background:#030303;color:#f8f6f0;font:800 min(14vw,26svh,315px)/.84 var(--display,Barlow,Impact,sans-serif);letter-spacing:-.035em;text-align:center;text-shadow:0 2px .1em #321000a3,0 1px .035em #2609009c}.ds-name span{color:var(--orange,#f45b35)}"
+    },
+    {
+      "name": "Projetos",
+      "kind": "nav",
+      "refersTo": "project-arrow",
+      "description": "Acesso aos projetos na abertura.",
+      "html": "<a class=\"ds-projects\" href=\"#\">Ver projetos<svg aria-hidden=\"true\" width=\"52\" height=\"52\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.5\"><path d=\"M4 12h16M12 4l8 8-8 8\"/></svg></a>",
+      "css": ".ds-projects{display:inline-flex;align-items:center;box-sizing:border-box;text-decoration:none;font-family:var(--body,'DM Sans',Arial,sans-serif);gap:20px;color:#f8f6f0;background:#030303;font-size:18px;font-weight:500}.ds-projects:is(:hover,:focus-visible,:active){color:#f8f6f0}.ds-projects:focus-visible{outline:2px solid currentColor;outline-offset:6px}.ds-projects svg{background:var(--orange,#f45b35);border-radius:50%;color:#160b04;padding:9px;box-sizing:border-box;transform:rotate(-45deg)}"
+    },
+    {
+      "name": "Seção",
+      "kind": "custom",
+      "refersTo": "section-label",
+      "description": "Identifica o início de uma seção.",
+      "html": "<span class=\"ds-label\">PROJETOS</span>",
+      "css": ".ds-label{display:inline-flex;align-items:center;gap:11px;font:11px/1.5 var(--mono,'DM Mono',monospace);letter-spacing:.03em}.ds-label:before{content:'';width:7px;height:7px;background:currentColor}"
+    },
+    {
+      "name": "História",
+      "kind": "nav",
+      "refersTo": "text-link",
+      "description": "Leva à biografia.",
+      "html": "<a class=\"ds-history\" href=\"#\">Conheça minha história<svg aria-hidden=\"true\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.5\"><path d=\"M4 12h16M12 4l8 8-8 8\"/></svg></a>",
+      "css": ".ds-history{display:inline-flex;align-items:center;box-sizing:border-box;text-decoration:none;font-family:var(--body,'DM Sans',Arial,sans-serif);gap:35px;padding:8px 0;min-height:52px;font-size:15px;font-weight:600;color:var(--ink,#242520);border-bottom:1px solid color-mix(in srgb,currentColor 35%,transparent)}.ds-history:is(:hover,:focus-visible,:active){border-color:currentColor}.ds-history:focus-visible{outline:2px solid currentColor;outline-offset:6px}"
+    },
+    {
+      "name": "Currículo",
+      "kind": "button",
+      "refersTo": "resume-download",
+      "description": "Download do currículo em PDF.",
+      "html": "<a class=\"ds-resume\" href=\"#\">Baixar currículo (PDF)<svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\"><path d=\"M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5\"/></svg></a>",
+      "css": ".ds-resume{display:inline-flex;align-items:center;box-sizing:border-box;text-decoration:none;font-family:var(--body,'DM Sans',Arial,sans-serif);gap:18px;min-height:52px;padding:12px 20px;font-size:14px;font-weight:600;border-radius:28px;background:var(--ink,#242520);color:var(--paper,#eeece5)}.ds-resume:is(:hover,:focus-visible,:active){background:var(--orange,#f45b35);color:var(--ink,#242520)}.ds-resume:focus-visible{outline:2px solid currentColor;outline-offset:6px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Órbita",
+    "overview": "Faixas diagonais de gás âmbar contornam o buraco negro atrás do nome de Murilo Dovigo. A órbita laranja da marca acompanha o visitante nas páginas internas.\n\nDepois da abertura, a leitura segue sobre papel claro, com títulos condensados, retrato em preto e branco e as cores próprias de cada projeto.",
+    "keyCharacteristics": [
+      "Nome em primeiro plano com ponto laranja.",
+      "Navegação sobre a cena e rolagem livre."
+    ],
+    "dos": [
+      "Mantenha o foco de teclado visível com contorno de 2px."
+    ],
+    "donts": [
+      "Não prenda a rolagem para completar o zoom."
+    ],
+    "rules": []
+  }
+}

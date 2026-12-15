@@ -62,7 +62,7 @@ export function PageMotion({ children }) {
                   { opacity: 1, translate: '0 0' },
                 ]
           const animation = target.animate(frames, {
-            duration: compact ? 420 : title ? 680 : 520,
+            duration: compact ? 420 : name ? 800 : title ? 680 : 520,
             delay: Math.min(order++ * 55, 165),
             easing: ease,
             fill: 'backwards',
@@ -87,52 +87,6 @@ export function PageMotion({ children }) {
       stop()
       root.removeEventListener('focusin', stop)
       document.removeEventListener('visibilitychange', onVisibility)
-    }
-  }, [paused])
-
-  useEffect(() => {
-    const scene = rootRef.current.querySelector('[data-depth]')
-    if (paused || !scene) return
-    const pointer = window.matchMedia('(hover: hover) and (pointer: fine)')
-    let frame = 0
-    const reset = () => {
-      cancelAnimationFrame(frame)
-      frame = 0
-      scene.style.removeProperty('--disk-pitch')
-      scene.style.removeProperty('--disk-yaw')
-    }
-    const move = (event) => {
-      if (
-        !pointer.matches || event.pointerType === 'touch' ||
-        event.buttons || scene.matches(':focus-within')
-      ) return
-      const { clientX, clientY } = event
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() => {
-        const box = scene.getBoundingClientRect()
-        const x = Math.max(-0.5, Math.min(0.5, (clientX - box.left) / box.width - 0.5))
-        const y = Math.max(-0.5, Math.min(0.5, (clientY - box.top) / box.height - 0.5))
-        scene.style.setProperty('--disk-pitch', `${-y * 6}deg`)
-        scene.style.setProperty('--disk-yaw', `${x * 10}deg`)
-        frame = 0
-      })
-    }
-    scene.addEventListener('pointermove', move)
-    scene.addEventListener('pointerleave', reset)
-    scene.addEventListener('pointerdown', reset)
-    scene.addEventListener('focusin', reset)
-    pointer.addEventListener('change', reset)
-    window.addEventListener('blur', reset)
-    document.addEventListener('visibilitychange', reset)
-    return () => {
-      reset()
-      scene.removeEventListener('pointermove', move)
-      scene.removeEventListener('pointerleave', reset)
-      scene.removeEventListener('pointerdown', reset)
-      scene.removeEventListener('focusin', reset)
-      pointer.removeEventListener('change', reset)
-      window.removeEventListener('blur', reset)
-      document.removeEventListener('visibilitychange', reset)
     }
   }, [paused])
 

@@ -1,26 +1,21 @@
 import { Link } from 'react-router-dom'
 
-function DiskMark() {
+export function OrbitMark() {
   return (
-    <svg className="disk-mark" viewBox="0 0 32 32" aria-hidden="true">
-      <path fill="currentColor" d="M2 2h24l4 4v24H2z" />
-      <path fill="var(--paper)" d="M8 2h15v11H8zM7 18h18v10H7z" />
-      <path fill="currentColor" d="M17 4h4v7h-4z" />
+    <svg className="orbit-mark" viewBox="0 0 40 40" aria-hidden="true">
+      <g transform="rotate(16 20 20)" fill="none" stroke="currentColor">
+        <circle cx="20" cy="20" r="13" strokeWidth="4" strokeDasharray="34 6.84" strokeDashoffset="-3.42" />
+        <ellipse cx="20" cy="20" rx="19" ry="2.5" strokeWidth="2" fill="currentColor" />
+      </g>
     </svg>
   )
 }
 
 export function Brand() {
   return (
-    <Link
-      className="brand"
-      to="/"
-      aria-label="MUSKI360 — Murilo Dovigo, início"
-    >
-      <DiskMark />
-      <span>
-        MUSKI360<sup>↗</sup>
-      </span>
+    <Link className="brand" to="/" aria-label="MUSKI360 — Murilo Dovigo, início">
+      <OrbitMark />
+      <span>MUSKI360<sup>↗</sup></span>
     </Link>
   )
 }

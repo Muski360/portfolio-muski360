@@ -9,7 +9,7 @@
 <br />
 
 <a href="https://portfolio-muski360.muski.workers.dev" target="_blank" rel="noreferrer">
-  <img src="public/media/muski-disk.webp" width="220" alt="MUSKI360 - Disquete 3.5 polegadas" />
+  <img src="public/media/orbit.webp" width="480" alt="MUSKI360 — Buraco negro com um disco de luz laranja" />
 </a>
 
 # MURILO DOVIGO<span style="color:#f45b35;">.</span>

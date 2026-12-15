@@ -1,21 +1,8 @@
 import { Link, useOutletContext } from 'react-router-dom'
-import { Film } from '../components/media/Film'
+import { BlackHoleScene } from '../components/media/BlackHoleScene'
 import { Portrait } from '../components/media/Portrait'
 import { Arrow } from '../components/ui/Arrow'
 import { TextLink } from '../components/ui/TextLink'
-
-function DiskScene() {
-  return (
-    <div className="disk-scene">
-      <div className="disk-stage" data-depth>
-        <span className="disk-orbit-label" aria-hidden="true">
-          360°
-        </span>
-        <Film variant="disk" name="MUSKI360" priority />
-      </div>
-    </div>
-  )
-}
 
 function PortfolioOverview() {
   return (
@@ -43,38 +30,21 @@ export default function HomePage() {
   return (
     <main id="conteudo" tabIndex={-1}>
       <section className="home-hero" id="inicio">
-        <div className="hero-overline">
-          <span>
-            <i /> DESENVOLVEDOR FULL STACK
-          </span>
-          <span>AMERICANA, SÃO PAULO — BRASIL</span>
-        </div>
-        <div className="hero-composition">
-          <div className="hero-name">
-            <h1>
-              <span data-reveal="name">MURILO</span>
-              <span data-reveal="name">
-                DOVIGO<span className="name-dot">.</span>
-              </span>
-            </h1>
-          </div>
-          <DiskScene />
-        </div>
-        <div className="hero-bottom" data-reveal>
+        <BlackHoleScene />
+        <h1 className="hero-name" data-reveal="name">
+          Murilo <span>Dovigo<span className="name-dot">.</span></span>
+        </h1>
+        <div className="hero-bottom">
           <Link className="hero-project-link" to="/projetos">
             Ver projetos
             <Arrow diagonal />
           </Link>
-          <p>
-            Tenho {age} anos e construo sistemas, interfaces e experimentos
-            enquanto estudo React, Spring Boot e IA.
-          </p>
-          <Link
-            className="scroll-cue"
-            to="#perfil"
-            aria-label="Continuar para o perfil"
-          >
-            <span>↓</span>
+          <div className="hero-bio">
+            <p>Desenvolvedor Full Stack</p>
+            <p>Americana, SP · {age} anos</p>
+          </div>
+          <Link className="scroll-cue" to="#perfil" aria-label="Continuar para o perfil">
+            <Arrow />
           </Link>
         </div>
       </section>

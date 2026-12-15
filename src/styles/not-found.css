@@ -9,16 +9,9 @@
   align-items: center;
   gap: 0;
 }
-.not-found-composition img {
-  left: 50%;
-  top: 50%;
-  position: relative;
-  inset: auto;
-  transform: rotate(-7deg) scale(1.2);
+.not-found-composition .orbit-mark {
   width: 100%;
-  height: auto;
-  min-width: 0;
-  max-width: none;
+  color: var(--orange);
 }
 .not-found-bottom {
   display: flex;
@@ -65,10 +58,6 @@
   }
   .error-digit {
     font-size: 31vw;
-  }
-  .not-found-composition img {
-    width: 100%;
-    transform: rotate(-7deg) scale(1.3);
   }
   .not-found-bottom h1 {
     font-size: 22px;

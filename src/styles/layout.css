@@ -11,6 +11,24 @@
 .skip-link:focus {
   transform: none;
 }
+.site-header[data-home='true'] {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  z-index: 3;
+  max-width: calc(2200px - 2 * var(--gutter));
+  margin-inline: auto;
+  width: calc(100% - 2 * var(--gutter));
+  color: #f8f6f0;
+  border-color: transparent;
+}
+.site-header[data-home='true'] .desktop-nav a::after {
+  background: currentColor;
+}
+.site-header[data-home='true'] .motion-control:is(:hover, :focus-visible) {
+  background: var(--orange);
+  color: var(--ink);
+}
 .site-header {
   height: 100px;
   display: flex;
@@ -33,9 +51,10 @@
   margin-left: 2px;
   vertical-align: top;
 }
-.disk-mark {
-  width: 26px;
-  height: 26px;
+.brand .orbit-mark {
+  width: 34px;
+  height: 34px;
+  color: var(--orange);
 }
 .desktop-nav {
   margin-left: auto;
@@ -249,13 +268,11 @@
   font-size: 23px;
   grid-column: auto;
 }
-.footer-bottom .disk-mark {
+.footer-bottom .orbit-mark {
   width: 24px;
   height: 24px;
 }
-.footer-bottom .disk-mark path:nth-child(2) {
-  fill: var(--ink);
-}
+
 .fallback-nav {
   display: none;
 }
@@ -307,6 +324,13 @@
   display: block !important;
 }
 @media (min-width: 1800px) {
+  .site-shell:has(.site-header[data-home='true']) {
+    max-width: none;
+  }
+  .site-shell:has(.site-header[data-home='true']) :is(.profile-section, .portfolio-overview, .site-footer) {
+    max-width: 2200px;
+    margin-inline: auto;
+  }
   .site-shell {
     max-width: 2200px;
     margin: auto;
@@ -349,9 +373,9 @@
   .brand {
     font-size: 25px;
   }
-  .disk-mark {
-    width: 25px;
-    height: 25px;
+  .brand .orbit-mark {
+    width: 30px;
+    height: 30px;
   }
   .header-controls {
     margin-left: auto;
@@ -414,6 +438,14 @@
     background: var(--paper);
     justify-content: center;
     border-top: 1px solid var(--line);
+  }
+  [data-ready='false'] .site-header[data-home='true'] ~ .fallback-nav {
+    position: absolute;
+    inset: 62px 0 auto;
+    background: #030303;
+    color: var(--paper);
+    padding-block: 4px;
+    border: 0;
   }
   .fallback-nav a {
     padding-block: 10px;
