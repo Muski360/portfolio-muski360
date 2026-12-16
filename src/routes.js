@@ -26,7 +26,7 @@ export const routes = [
     path: '/experiencias',
     title: 'Experiências',
     description:
-      'Formação, prática em projetos e certificações de Murilo Dovigo.',
+      'Contribuições de Murilo Dovigo no Mentup, Kernel e AutenticAI, formação e certificações.',
   },
 ]
 

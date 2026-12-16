@@ -6,6 +6,7 @@ export function ProjectCase({ project, index }) {
     <section
       className="project-case"
       id={project.id}
+      tabIndex={-1}
       style={{ '--project-color': project.color || '#deded4' }}
     >
       <div className="section project-heading">

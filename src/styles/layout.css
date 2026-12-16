@@ -183,6 +183,24 @@
   font: 10px var(--mono);
   padding: 18px 0;
 }
+.resume-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 52px;
+  padding: 12px 20px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 28px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.resume-download:is(:hover, :focus-visible) {
+  background: var(--orange);
+  color: var(--ink);
+}
+
 .site-footer {
   padding: 50px var(--gutter) 0;
   background: var(--ink);
@@ -218,24 +236,64 @@
 }
 .footer-invite {
   display: block;
-  font: 800 clamp(85px, 14.8vw, 260px)/0.85 var(--display);
+  font: 800 clamp(85px, 14.8vw, 260px)/1 var(--display);
   letter-spacing: -0.035em;
-  line-height: 1;
-  margin: 45px 0 35px;
+  white-space: nowrap;
+  padding-bottom: 0.13em;
+  margin: 45px 0 max(24px, 0.15em);
 }
-.footer-invite > span {
+.footer-invite:focus-visible {
+  outline-offset: max(6px, 0.09em);
+}
+.footer-line {
   display: flex;
   align-items: center;
   justify-content: space-between;
   color: var(--orange);
 }
-.footer-invite .arrow {
+.footer-together {
+  position: relative;
+}
+.footer-together svg,
+.footer-orbit {
+  position: absolute;
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.footer-together svg {
+  width: 106%;
+  height: 0.16em;
+  top: 96%;
+  left: -3%;
+  stroke: var(--paper);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.footer-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
   width: 0.68em;
   height: 0.68em;
+  margin-right: 0.09em;
+}
+.footer-orbit {
+  width: 165%;
+  height: 130%;
+  transform: rotate(152deg);
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.footer-icon .arrow {
+  width: 100%;
+  height: 100%;
   stroke-width: 1;
 }
 .footer-links {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 24px;
   padding-bottom: 55px;
@@ -250,6 +308,16 @@
   gap: 30px;
   min-height: 44px;
   font-size: 14px;
+}
+.footer-links .resume-download {
+  background: var(--paper);
+  color: var(--ink);
+  gap: 14px;
+  transition: background-color var(--motion-fast);
+}
+.footer-links .resume-download:is(:hover, :focus-visible) {
+  background: var(--orange);
+  outline-color: var(--paper);
 }
 .footer-links .arrow {
   width: 18px;
@@ -277,47 +345,6 @@
 }
 [data-ready='false'] .menu-toggle {
   visibility: hidden;
-}
-.footer-invite .footer-line {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  transition: color 0.25s ease;
-}
-.footer-invite .footer-line:first-child {
-  color: var(--paper);
-}
-.footer-type-word {
-  display: flex;
-  white-space: nowrap;
-  gap: 0.15em;
-}
-.footer-word {
-  display: flex;
-}
-.footer-letter {
-  display: block;
-  height: 1em;
-  overflow: hidden;
-  line-height: 1;
-}
-.type-track {
-  display: block;
-}
-.type-track > span {
-  display: block;
-  height: 1em;
-}
-.type-track::after {
-  display: block;
-  height: 1em;
-  content: attr(data-letter);
-}
-.footer-invite:focus-visible .footer-line:first-child {
-  color: var(--orange);
-}
-.footer-invite:focus-visible .footer-line:last-child {
-  color: var(--paper);
 }
 .footer-bottom > span {
   display: block !important;
@@ -395,12 +422,16 @@
     font-size: 14vw;
     margin-block: 30px;
   }
-  .footer-invite .arrow {
+  .footer-orbit {
+    stroke-width: 4;
+  }
+  .footer-icon {
     width: 0.55em;
     height: 0.55em;
   }
   .footer-links {
     flex-direction: column;
+    align-items: flex-start;
     gap: 20px;
     padding-bottom: 32px;
   }
@@ -448,9 +479,6 @@
   .fallback-nav a {
     padding-block: 10px;
   }
-  .footer-invite > span {
-    white-space: nowrap;
-  }
   [data-ready='false'].site-shell {
     padding-bottom: 74px;
   }
@@ -474,20 +502,5 @@
   .footer-bottom > a:last-child {
     grid-row: 2;
     grid-column: 2;
-  }
-}
-@media (hover: hover) {
-  .footer-invite:hover .footer-line:first-child {
-    color: var(--orange);
-  }
-  .footer-invite:hover .footer-line:last-child {
-    color: var(--paper);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .footer-line,
-  .footer-invite .arrow {
-    transition: none !important;
-    transform: none !important;
   }
 }

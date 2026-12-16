@@ -49,7 +49,39 @@
   background-color: #24252008;
 }
 
+.footer-invite:focus-visible {
+  --invite-offset: 0;
+  --invite-delay: 240ms;
+  --invite-scale: 0.76;
+  --invite-color: var(--paper);
+}
+@media (hover: hover) and (pointer: fine) {
+  .footer-invite:hover {
+    --invite-offset: 0;
+    --invite-delay: 240ms;
+    --invite-scale: 0.76;
+    --invite-color: var(--paper);
+  }
+}
+.footer-invite .footer-together svg,
+.footer-invite .footer-orbit {
+  stroke-dashoffset: var(--invite-offset, 1);
+}
+.footer-invite .arrow {
+  color: var(--invite-color, currentColor);
+  transform: rotate(-45deg) scale(var(--invite-scale, 1));
+}
 @media (prefers-reduced-motion: no-preference) {
+  .footer-together svg {
+    transition: stroke-dashoffset 380ms cubic-bezier(.45, 0, .28, 1);
+  }
+  .footer-orbit {
+    transition: stroke-dashoffset 500ms cubic-bezier(.42, 0, .18, 1) var(--invite-delay, 0ms);
+  }
+  [data-motion='playing'] .footer-icon .arrow {
+    transition: transform 320ms var(--ease-out), color 250ms ease;
+    transition-delay: var(--invite-delay, 0ms);
+  }
   [data-motion='playing'] .arrow,
   [data-motion='playing'] .overview-link h2,
   [data-motion='playing'] .orbit-mark {
@@ -88,8 +120,7 @@
       transform: translateY(4px) rotate(90deg);
     }
     [data-motion='playing'] .overview-link:hover h2 { transform: translateX(8px); }
-    [data-motion='playing'] .overview-link:hover .arrow,
-    [data-motion='playing'] .footer-invite:hover .arrow { transform: rotate(0); }
+    [data-motion='playing'] .overview-link:hover .arrow { transform: rotate(0); }
     [data-motion='playing'] .brand:hover .orbit-mark { transform: rotate(-7deg); }
     [data-motion='playing'] .scroll-cue:is(:hover, :focus-visible) > .arrow { transform: translateY(5px) rotate(90deg); }
   }

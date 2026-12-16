@@ -1,3 +1,4 @@
+import { ResumeDownload } from '../components/ui/ResumeDownload'
 import { Link, useOutletContext } from 'react-router-dom'
 import { BlackHoleScene } from '../components/media/BlackHoleScene'
 import { Portrait } from '../components/media/Portrait'
@@ -22,10 +23,10 @@ function PortfolioOverview() {
       </Link>
       <Link className="overview-link overview-education" to="/experiencias">
         <div>
-          <h2 data-reveal="title">FORMAÇÃO</h2>
+          <h2 data-reveal="title">EXPERIÊNCIAS</h2>
           <Arrow diagonal />
         </div>
-        <p>SENAI Americana, prática e certificações.</p>
+        <p>Minhas contribuições em projetos, formação e certificações.</p>
       </Link>
     </section>
   )
@@ -89,12 +90,7 @@ export default function HomePage() {
             </div>
             <div className="profile-actions">
               <TextLink to="/sobre">Conheça minha história</TextLink>
-              <a className="resume-download" href="/Murilo-Dovigo-Bastos-Curriculo.pdf" download>
-                Baixar currículo (PDF)
-                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
-                </svg>
-              </a>
+              <ResumeDownload />
             </div>
           </div>
         </div>

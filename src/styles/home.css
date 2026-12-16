@@ -273,24 +273,6 @@
   gap: 16px 32px;
 }
 
-.resume-download {
-  display: inline-flex;
-  align-items: center;
-  gap: 18px;
-  min-height: 52px;
-  padding: 12px 20px;
-  background: var(--ink);
-  color: var(--paper);
-  border-radius: 28px;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.resume-download:is(:hover, :focus-visible) {
-  background: var(--orange);
-  color: var(--ink);
-}
-
 .profile-detail {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -478,4 +460,8 @@
     font-size: 12px;
     margin-top: 20px;
   }
+}
+
+.overview-education h2 {
+  font-size: min(12.5vw, 220px);
 }

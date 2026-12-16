@@ -15,7 +15,7 @@ function StackSection() {
             <span className="serif-word">ao sistema.</span>
           </h2>
           <Link className="small-link" to="/experiencias">
-            Acompanhe minha formação <Arrow />
+            Veja minhas experiências <Arrow />
           </Link>
         </div>
         <div className="skill-list">

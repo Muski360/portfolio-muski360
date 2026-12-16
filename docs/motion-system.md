@@ -32,7 +32,7 @@ playback controls.
 
 The motion follows the portfolio's physical materials: the MUSKI360 disk,
 tilted photographic prints, the Mentup screen above its court, and the footer's
-rolling type. Reading and navigation remain the stable layer. The existing
+underlined invitation. Reading and navigation remain the stable layer. The existing
 assets, copy, palette, layout and Lenis integration are preserved.
 
 | Moment | Behavior and limits |
@@ -41,13 +41,12 @@ assets, copy, palette, layout and Lenis integration are preserved.
 | Scroll depth | On wide screens with a fine pointer, the name travels up to 28 px, disk −48 px, label −20 px, and portraits ±22 px with ±1° of rotation. Scroll progress drives the effects directly; there are no pinned scenes. |
 | Disk and project media | The disk responds within ±3° pitch and ±5° yaw. Its controls reset pointer tilt. The Mentup screen settles from a shallow perspective into its court; focus/hover pauses that scroll animation. |
 | Navigation and feedback | Links draw their underline toward the destination; arrows move 3–5 px. The mobile index enters with 40 ms spacing. Keyboard focus settles the index immediately. Certificate rows no longer animate padding. |
-| Footer | Its existing letter roll now uses the shared timing curve, runs once on entry, and can be replayed by hover or focus. Touch does not synthesize a hover replay. |
+| Footer | Hover or keyboard focus draws the underline in 380 ms. After 240 ms the arrow shrinks and its orbit draws over 500 ms. Text stays still. |
 
 `src/components/motion/PageMotion.jsx` owns the one-shot entrances, pointer
 updates and teardown. `src/styles/motion.css` owns scroll timelines and
 interaction states. Timing tokens live in `src/styles/global.css`; page markup
-opts into entrances with `data-reveal`. The footer retains its own scoped
-animation lifecycle. No dependencies were added.
+opts into entrances with `data-reveal`. The footer uses CSS transitions only. No dependencies were added.
 
 The implementation uses [Web Animations](https://developer.mozilla.org/en-US/docs/Web/API/Element/animate)
 for entrances and guarded [CSS scroll timelines](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-timeline)

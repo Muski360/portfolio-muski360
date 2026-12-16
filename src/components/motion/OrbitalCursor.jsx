@@ -28,7 +28,7 @@ export function OrbitalCursor() {
       if (dirty) {
         dirty = false
         const element = document.elementFromPoint(x, y)
-        if (!element || element.closest('dialog, input, textarea, select, [contenteditable], video[controls]')) {
+        if (!element || element.closest('dialog, summary, input, textarea, select, [contenteditable], video[controls]')) {
           return hide()
         }
         const link = element.closest('a[href], button:enabled, [role="button"]')

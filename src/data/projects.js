@@ -3,6 +3,9 @@ export const projects = [
   {
     id: 'mentup',
     name: 'Mentup',
+    role: 'Full stack · Projeto individual',
+    contribution:
+      'Desenvolvi o Mentup sozinho. Levantei os requisitos, criei o protótipo, modelei o banco de dados, implementei o front-end e o back-end e fiz o deploy.',
     category: 'Campeonatos de vôlei de praia',
     type: 'Aplicação web',
     color: '#f45b35',
@@ -27,6 +30,9 @@ export const projects = [
   {
     id: 'autenticai',
     name: 'AutenticAI',
+    role: 'Back-end · Banco de dados',
+    contribution:
+      'Fui responsável pela modelagem do banco de dados e pelo desenvolvimento do back-end da plataforma de verificação de informações com IA.',
     category: 'Verificação de informações',
     type: 'Web, Android e extensão para Chrome',
     color: '#2dbbef',
@@ -48,6 +54,9 @@ export const projects = [
   {
     id: 'kernel',
     name: 'Kernel',
+    role: 'Idealização · Metodologia · Front-end',
+    contribution:
+      'Idealizei o Kernel, defini a metodologia do projeto e desenvolvi grande parte da interface da plataforma.',
     category: 'Desenvolvimento de software com IA',
     type: 'Aplicação web · MVP',
     color: '#b6ff3b',

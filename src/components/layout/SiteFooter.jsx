@@ -1,3 +1,4 @@
+import { ResumeDownload } from '../ui/ResumeDownload'
 import { NavLink, useLinkClickHandler } from 'react-router-dom'
 import { Brand } from './Brand'
 import { FooterInvite } from './FooterInvite'
@@ -26,6 +27,7 @@ export function SiteFooter({ year }) {
         <a href={email}>
           murilodovigo@gmail.com <Arrow diagonal />
         </a>
+        <ResumeDownload />
         <div>
           <a href={github} target="_blank" rel="noreferrer">
             GitHub <Arrow diagonal />
