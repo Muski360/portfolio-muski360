@@ -1,0 +1,69 @@
+.orbital-cursor {
+  display: none;
+  pointer-events: none;
+  --diameter: 32px;
+}
+
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+  body.has-orbital-cursor:not(:has(dialog[open])) {
+    cursor: none;
+  }
+
+  body.has-orbital-cursor:not(:has(dialog[open])) :is(a, button, [role='button']) {
+    cursor: none;
+  }
+
+  body.has-orbital-cursor:not(:has(dialog[open])) .orbital-cursor {
+    display: contents;
+  }
+
+  .orbital-cursor.is-magnetic {
+    --diameter: 46px;
+  }
+
+  .orbital-cursor > span {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 110;
+    border-radius: 50%;
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+
+  .cursor-point,
+  .cursor-ring {
+    mix-blend-mode: difference;
+  }
+
+  .cursor-point {
+    width: 5px;
+    height: 5px;
+    background: white;
+    transform: var(--point);
+  }
+
+  .cursor-ring,
+  .cursor-satellite {
+    width: var(--diameter);
+    height: var(--diameter);
+    transform: var(--orbit);
+    transition: width 260ms var(--ease-out), height 260ms var(--ease-out);
+  }
+
+  .cursor-ring {
+    border: 1px solid rgb(255 255 255 / 70%);
+  }
+
+  .cursor-satellite::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    background: radial-gradient(circle at 50% 3px, var(--orange) 2px, transparent 3px);
+    animation: satellite-orbit 4s linear infinite;
+  }
+
+  @keyframes satellite-orbit {
+    to { transform: rotate(1turn); }
+  }
+}

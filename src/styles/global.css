@@ -56,6 +56,44 @@ body,
 html {
   scroll-padding-top: 24px;
 }
+
+@media (forced-colors: none) {
+  html {
+    scrollbar-color: var(--orange) var(--ink);
+  }
+
+  @supports selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-color: auto;
+    }
+
+    html::-webkit-scrollbar {
+      width: 14px;
+      height: 14px;
+      background: var(--ink);
+    }
+
+    html::-webkit-scrollbar-thumb {
+      min-height: 44px;
+      border: 3px solid transparent;
+      border-radius: 999px;
+      background: linear-gradient(#ff8145, var(--orange)) padding-box;
+    }
+
+    html::-webkit-scrollbar-thumb:hover {
+      background: #ff9252 padding-box;
+    }
+
+    html::-webkit-scrollbar-thumb:active {
+      background: var(--orange) padding-box;
+    }
+
+    html::-webkit-scrollbar-corner {
+      background: var(--ink);
+    }
+  }
+}
+
 body {
   margin: 0;
   min-width: 320px;

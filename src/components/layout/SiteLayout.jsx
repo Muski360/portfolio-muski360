@@ -4,7 +4,6 @@ import { useProfileDate } from '../../hooks/useProfileDate'
 import { SiteHeader } from './SiteHeader'
 import { SiteFooter } from './SiteFooter'
 import { RouteEffects } from './RouteEffects'
-import { MotionProvider } from '../motion/MotionProvider'
 import { SmoothScroll } from '../motion/SmoothScroll'
 import { PageMotion } from '../motion/PageMotion'
 
@@ -21,7 +20,7 @@ export function SiteLayout() {
   })
 
   return (
-    <MotionProvider>
+    <>
       <SmoothScroll />
       <div className="site-shell" data-ready={ready} data-day={date}>
         <a className="skip-link" href="#conteudo" onClick={skipToContent}>
@@ -34,6 +33,6 @@ export function SiteLayout() {
         </PageMotion>
         <SiteFooter year={year} />
       </div>
-    </MotionProvider>
+    </>
   )
 }
