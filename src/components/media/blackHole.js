@@ -1,4 +1,6 @@
-import fragment from './blackHole.glsl?raw'
+import orbit from './orbit.glsl?raw'
+import gas from './blackHole.glsl?raw'
+import grains from './particles.glsl?raw'
 
 // One oversized triangle covers the viewport without a vertex buffer.
 const vertex = `#version 300 es
@@ -7,12 +9,19 @@ void main() {
   gl_Position = vec4(corner, 0.0, 1.0);
 }`
 
-export function createRenderer(canvas) {
-  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false })
-  if (!gl) return null
+const spark = `#version 300 es
+precision highp float;
+in vec4 tint;
+out vec4 color;
+void main() {
+  float dist = length(gl_PointCoord - .5);
+  color = vec4(tint.rgb * tint.a * (1. - smoothstep(.08, .5, dist)), 0.);
+}`
+
+function compile(gl, vertexSource, fragmentSource) {
   const program = gl.createProgram()
   if (!program) return null
-  for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
+  for (const [type, source] of [[gl.VERTEX_SHADER, vertexSource], [gl.FRAGMENT_SHADER, fragmentSource]]) {
     const shader = gl.createShader(type)
     if (!shader) {
       gl.deleteProgram(program)
@@ -29,31 +38,58 @@ export function createRenderer(canvas) {
     gl.deleteProgram(program)
     return null
   }
-  gl.useProgram(program)
-  const uniform = (name) => gl.getUniformLocation(program, name)
-  const resolution = uniform('resolution')
-  const pointer = uniform('pointer')
-  const time = uniform('time')
-  const approach = uniform('approach')
+  const names = ['resolution', 'time', 'approach', 'progress', 'reach', 'trail[0]', 'extension', 'density']
+  const uniforms = Object.fromEntries(names.map(name => [name, gl.getUniformLocation(program, name)]))
+  return { program, uniforms }
+}
+
+export function createRenderer(canvas) {
+  const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, depth: false })
+  if (!gl) return null
+  const disk = compile(gl, vertex, orbit + gas)
+  if (!disk) return null
+  const dust = compile(gl, orbit + grains, spark)
+  if (!dust) {
+    gl.deleteProgram(disk.program)
+    return null
+  }
+
   return {
-    draw(seconds, zoom, x, y) {
+    draw(seconds, progress, trail, compact, height) {
+      const count = compact ? 8500 : 24000
+      const zoom = progress * (1.5 - 0.5 * progress)
       gl.viewport(0, 0, canvas.width, canvas.height)
-      gl.uniform2f(resolution, canvas.width, canvas.height)
-      gl.uniform2f(pointer, x, y)
-      gl.uniform1f(time, seconds)
-      gl.uniform1f(approach, zoom)
-      gl.drawArrays(gl.TRIANGLES, 0, 3)
+      for (const { program, uniforms } of [disk, dust]) {
+        gl.useProgram(program)
+        gl.uniform2f(uniforms.resolution, canvas.width, height)
+        gl.uniform1f(uniforms.extension, canvas.height - height)
+        gl.uniform1f(uniforms.time, seconds)
+        gl.uniform1f(uniforms.progress, progress)
+        gl.uniform1f(uniforms.approach, zoom * (compact ? .36 : .64))
+        gl.uniform1f(uniforms.reach, Math.min(canvas.width * .16, height * .17))
+        gl.uniform3fv(uniforms['trail[0]'], trail)
+        if (program === disk.program) {
+          gl.disable(gl.BLEND)
+          gl.drawArrays(gl.TRIANGLES, 0, 3)
+        } else {
+          // Add light only on visible gas. Keep the liquid mask's alpha.
+          gl.enable(gl.BLEND)
+          gl.blendFunc(gl.DST_ALPHA, gl.ONE)
+          gl.uniform1f(uniforms.density, count)
+          gl.drawArrays(gl.POINTS, 0, count)
+        }
+      }
     },
     dispose() {
       gl.useProgram(null)
-      gl.deleteProgram(program)
+      gl.deleteProgram(disk.program)
+      gl.deleteProgram(dust.program)
     },
   }
 }
 
 export function animateScene(canvas) {
   const hero = canvas.closest('.home-hero')
-  const finePointer = matchMedia('(hover: hover) and (pointer: fine)')
   let renderer = createRenderer(canvas)
   if (!renderer) return
 
@@ -65,22 +101,56 @@ export function animateScene(canvas) {
   let quality = 1
   let frames = 0
   let sampleTime = 0
-  let x = 0
-  let y = 0
-  let targetX = 0
-  let targetY = 0
+  // A short, time-based chain follows the pointer. Each sample carries a
+  // share of the same impulse, so holding still never builds extra force.
+  const samples = 6
+  const trail = new Float32Array(samples * 3)
+  let tracking = false
+  let pointerX = 0
+  let pointerY = 0
+  let tapUntil = 0
+  let bufferHeight
   let height
   let compact
 
   function resize() {
     const width = canvas.clientWidth
-    height = canvas.clientHeight
+    height = hero.clientHeight
     compact = width <= 650
-    if (compact) reset()
     const pixels = compact ? 850000 : 2100000
-    const scale = quality * Math.min(devicePixelRatio, 2, Math.sqrt(pixels / (width * height)))
-    canvas.width = Math.max(1, Math.round(width * scale))
-    canvas.height = Math.max(1, Math.round(height * scale))
+    const fullHeight = canvas.clientHeight
+    const scale = quality * Math.min(devicePixelRatio, 2, Math.sqrt(pixels / (width * fullHeight)))
+    bufferHeight = Math.round(height * scale)
+    const w = Math.max(1, Math.round(width * scale))
+    const h = Math.max(1, Math.round(fullHeight * scale))
+    if (canvas.width !== w) canvas.width = w
+    if (canvas.height !== h) canvas.height = h
+  }
+
+  function updateTrail(now, delta) {
+    const active = tracking || now < tapUntil
+    if (!active && trail[2] === 0) return
+    const box = hero.getBoundingClientRect()
+    let u = (pointerX - box.left) / box.width
+    // Negative values correspond to the liquid edge over the profile.
+    let v = 1 - (pointerY - box.top) / box.height
+    const strength = active && v >= -.5 && v <= 1 ? 1 : 0
+    const response = 1 - Math.exp(-delta / 26)
+    const ease = 1 - Math.exp(-delta / (strength ? 78 : 145))
+    const pressure = trail[2] * samples
+    const next = pressure + (strength - pressure) * ease
+    if (next < .001 && !strength) {
+      trail.fill(0)
+      return
+    }
+    const blend = pressure === 0 ? 1 : response
+    for (let i = 0; i < trail.length; i += 3) {
+      trail[i] += (u - trail[i]) * blend
+      trail[i + 1] += (v - trail[i + 1]) * blend
+      trail[i + 2] = next / samples
+      u = trail[i]
+      v = trail[i + 1]
+    }
   }
 
   function tick(now) {
@@ -91,12 +161,9 @@ export function animateScene(canvas) {
     const delta = previous ? now - previous : 0
     previous = now
     elapsed += Math.min(delta, 64) / 1000
-    const blend = 1 - Math.exp(-delta / 200)
-    x += (targetX - x) * blend
-    y += (targetY - y) * blend
     const progress = Math.min(1, Math.max(0, window.scrollY / height))
-    const zoom = progress * (1.5 - 0.5 * progress)
-    renderer.draw(elapsed, zoom * (compact ? .36 : .64), x, y)
+    updateTrail(now, delta)
+    renderer.draw(elapsed, progress, trail, compact, bufferHeight)
     if (!delta) canvas.classList.add('is-ready')
 
     // Downsample only after sustained slow frames, never on a single stall.
@@ -116,23 +183,30 @@ export function animateScene(canvas) {
     nextDraw = 0
     if (visible && !document.hidden && renderer) frame = requestAnimationFrame(tick)
   }
+
   function move(event) {
-    if (compact || !finePointer.matches || event.pointerType === 'touch') return
-    const box = hero.getBoundingClientRect()
-    targetX = 2 * (event.clientX - box.left) / box.width - 1
-    targetY = 1 - 2 * (event.clientY - box.top) / box.height
+    if (!visible || !event.isPrimary) return
+    tracking = true
+    pointerX = event.clientX
+    pointerY = event.clientY
+    if (event.pointerType === 'touch') tapUntil = performance.now() + 170
   }
+
   function reset() {
-    targetX = targetY = 0
+    tracking = false
   }
+
   function lost(event) {
     event.preventDefault()
     canvas.classList.remove('is-ready')
     renderer = null
+    canvas.classList.remove('has-renderer')
     sync()
   }
+
   function restore() {
     renderer = createRenderer(canvas)
+    if (renderer) canvas.classList.add('has-renderer')
     sync()
   }
 
@@ -141,13 +215,26 @@ export function animateScene(canvas) {
   size.observe(canvas)
   const view = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting
+    if (!visible) {
+      canvas.classList.remove('is-ready')
+      tapUntil = 0
+      trail.fill(0)
+      reset()
+    }
     sync()
   })
-  view.observe(canvas)
+  view.observe(hero)
+  canvas.classList.add('has-renderer')
   const events = new AbortController()
+  // The canvas extends beyond the hero but must never intercept profile links.
   const options = { signal: events.signal }
-  hero.addEventListener('pointermove', move, options)
-  hero.addEventListener('pointerleave', reset, options)
+  document.addEventListener('pointermove', move, options)
+  document.addEventListener('pointerdown', move, options)
+  document.addEventListener('pointercancel', reset, options)
+  document.addEventListener('pointerup', event => {
+    if (event.pointerType === 'touch') reset()
+  }, options)
+  document.addEventListener('pointerleave', reset, options)
   window.addEventListener('blur', reset, options)
   document.addEventListener('visibilitychange', sync, options)
   canvas.addEventListener('webglcontextlost', lost, options)
@@ -158,6 +245,6 @@ export function animateScene(canvas) {
     view.disconnect()
     events.abort()
     renderer?.dispose()
-    canvas.classList.remove('is-ready')
+    canvas.classList.remove('is-ready', 'has-renderer')
   }
 }

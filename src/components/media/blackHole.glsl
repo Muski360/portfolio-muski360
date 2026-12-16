@@ -1,17 +1,4 @@
-#version 300 es
-precision highp float;
-
-uniform vec2 resolution;
-uniform vec2 pointer;
-uniform float time;
-uniform float approach;
 out vec4 color;
-
-float hash(vec2 p) {
-  vec3 v = fract(p.xyx * vec3(.1031, .1030, .0973));
-  v += dot(v, v.yzx + 33.33);
-  return fract((v.x + v.y) * v.z);
-}
 
 float noise(vec2 p) {
   vec2 i = floor(p), f = fract(p);
@@ -54,26 +41,75 @@ float arc(vec2 p, float r, float radius, float width, float phase) {
   return band * smoothstep(-.08, .14, p.y);
 }
 
+// A soft depression follows the pointer, with a smaller swell on either
+// side. Distances use the same pixel scale on wide and narrow screens.
+float ripple(vec2 uv) {
+  float wave = 0.;
+  for (int i = 0; i < samples; ++i) {
+    vec2 delta = (uv - trail[i].xy) * resolution / reach;
+    float x2 = delta.x * delta.x;
+    wave += (1. - 4. * x2) * exp(-2. * x2 - 1.35 * delta.y * delta.y) * trail[i].z;
+  }
+  return wave;
+}
+
+// A pair of moving folds peels the scene back. The same signed field
+// defines the silhouette, the translucent film and its fine hot rim.
+float reveal(vec2 uv, out vec3 edge) {
+  edge = vec3(0.);
+  float swell = smoothstep(0., .28, progress) * (1. - smoothstep(.58, 1., progress));
+  if (swell < .0001 || uv.y > .07) return step(0., uv.y);
+  float depth = swell * (1. - .6 * smoothstep(.22, .54, progress));
+  if (uv.y < -.32 * depth) return 0.;
+
+  vec2 q = vec2(uv.x * 4., uv.y * 5.);
+  float drift = 4.8 * progress + .13 * time;
+  q.x += .42 * sin(q.y * 2.4 + drift) + .22 * sin(q.x * 1.5 + drift);
+  float current = noise(q * 1.25 + vec2(-drift, .7));
+  float crest = .50 + .24 * sin(q.x * 1.65 + drift + current)
+                    + .15 * sin(q.x * 3.3 - drift + 1.8 * current)
+                    + .12 * (current - .5);
+  float thickness = .025 + .252 * crest;
+  float pressure = ripple(uv);
+  // Keep the silhouette inside the canvas and taper it at the fold.
+  float clearance = min(.68 * thickness, 2. * (.28 - thickness));
+  float travel = min(clearance * depth, .095 * sqrt(depth));
+  float d = uv.y + thickness * depth - pressure * travel;
+  float size = max(.65 / resolution.y, .0018) * depth;
+  float band = d / size;
+  float glint = glow(band * .62) + .34 * glow((band + 5.) * .65);
+  float vapor = glow(band * .075);
+  // Stretched reflections follow the folds up into the dark layer.
+  float thread = plasma(uv.x * 4., d * 27. + current * .52, drift);
+  glint += thread * (.32 * vapor + .24 * glow((band - 13.) * .24));
+  edge = vec3(1., .39, .095) * (glint + .27 * vapor) * (.28 + current) * swell;
+  float film = .42 * smoothstep(-21., 1., band) + .58 * smoothstep(-.9, .9, band);
+  return mix(film, 1., smoothstep(-.012 * depth, 0., uv.y));
+}
+
 void main() {
-  vec2 uv = gl_FragCoord.xy / resolution;
-  vec2 point = (uv - .5 - .018 * pointer) * resolution;
-  float radius = min(.278 * resolution.y, .335 * resolution.x);
-  float inclination = .272 + pointer.x * .042 - approach * .055;
-  float c = cos(inclination), s = sin(inclination);
-  vec2 p = mat2(c, s, -s, c) * point / (radius * (1.0 + approach));
+  vec2 pos = gl_FragCoord.xy - vec2(0., extension);
+  vec2 uv = pos / resolution;
+  vec3 edge;
+  float alpha = reveal(uv, edge);
+  if (alpha == 0.) {
+    color = vec4(0.);
+    return;
+  }
+  vec2 p = rotation() * (pos - center()) / radius();
   float r = length(p);
   float phase = time * .24 + approach * 1.15;
   float rim = r - .938;
   float light = .024 * glow(rim * 1.55) + .12 * glow(rim * 7.0);
   light += .39 * glow(rim * 88.0) + .95 * glow(rim * 340.0);
-  light += arc(p, r, 1.035 + pointer.y * .035, .115, phase);
-  light += .69 * arc(vec2(p.x, -p.y), r, .998 - pointer.y * .02, .068, -phase);
+  light += arc(p, r, 1.035, .115, phase);
+  light += .69 * arc(vec2(p.x, -p.y), r, .998, .068, -phase);
 
   // The near side passes in front of the black core. Perspective compresses
   // its thickness toward the center, while the long tails fade into space.
   float x = abs(p.x);
   float depth = 1.0 / (1.0 + .65 * x * x);
-  float y = p.y + (.085 + .032 * pointer.y) * depth;
+  float y = p.y + .085 * depth;
   float thickness = .048 + .033 * min(x, 4.0);
   float t = y / thickness;
   float front = glow(t * 1.4) * .52 + .13 * glow(t * .29);
@@ -96,7 +132,7 @@ void main() {
   vec3 emission = vec3(2.2, .575, .115) * light;
   emission += vec3(.3, .16, .055) * light * light;
   vec3 rgb = 1.0 - exp(-emission);
-  rgb *= smoothstep(.08, .255, uv.y) * smoothstep(.06, .24, 1.0 - uv.y);
+  rgb *= visibilityAt(uv);
   float dither = (hash(gl_FragCoord.xy) - .5) / 180.0;
-  color = vec4(vec3(.012 + dither) + rgb, 1.0);
+  color = vec4((vec3(.012 + dither) + rgb + edge) * alpha, alpha);
 }

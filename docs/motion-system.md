@@ -8,8 +8,14 @@ frames of the same shader, rendered with zero time, zoom and pointer offset.
 The home page loads the WebGL 2 renderer only when motion is enabled.
 The static image remains available on context loss or initialization failure.
 
-Scroll position drives the approach without a pinned section. Fine pointers
-adjust the viewing angle on screens wider than 650 px. The renderer limits
+Scroll position drives the approach without a pinned section. The transparent
+canvas extends 32% below the opening. A shifting threshold in the gas shader
+reveals the actual profile underneath, including the animated portrait.
+The second draw pass adds 24,000 orbiting grains (8,500 on narrow screens)
+inside the existing alpha mask. A six-point smoothed pointer trail displaces
+existing grains and bends the liquid boundary over the profile. Grain count,
+brightness, size and the HTML lettering stay independent of the pointer.
+Touch taps get a short impulse without capturing scroll. The renderer limits
 draws to 60 fps, reduces resolution after sustained slow frames, and suspends
 when the page is hidden or the canvas leaves the viewport. Global pause and
 reduced motion use the static image. Project videos still use their own

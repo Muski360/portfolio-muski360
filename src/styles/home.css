@@ -8,7 +8,7 @@
   padding: 150px var(--gutter);
   background: #030303;
   color: #f8f6f0;
-  overflow: clip;
+  z-index: 1;
 }
 
 .black-hole,
@@ -30,11 +30,24 @@
 }
 
 .black-hole canvas {
+  /* Reserve 32% below the fold for the moving, transparent boundary. */
+  height: 132%;
   opacity: 0;
 }
 
 .black-hole canvas.is-ready {
   opacity: 1;
+}
+
+/* Keep a curved silhouette when the animated renderer is unavailable. */
+.home-hero:not(:has(canvas.has-renderer))::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: clamp(20px, 5svh, 48px);
+  clip-path: ellipse(62% 100% at 42% 0);
+  pointer-events: none;
+  background: #030303;
 }
 
 .hero-name {
@@ -129,6 +142,7 @@
   .hero-bio {
     text-align: left;
     grid-area: 1 / 1 / 2 / -1;
+    text-shadow: 0 1px 5px #030303, 0 1px 12px #030303;
   }
 
   .hero-project-link {

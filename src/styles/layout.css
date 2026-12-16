@@ -327,7 +327,7 @@
   .site-shell:has(.site-header[data-home='true']) {
     max-width: none;
   }
-  .site-shell:has(.site-header[data-home='true']) :is(.profile-section, .portfolio-overview, .site-footer) {
+  .site-shell:has(.site-header[data-home='true']) :is(.profile-layout, .portfolio-overview, .site-footer) {
     max-width: 2200px;
     margin-inline: auto;
   }

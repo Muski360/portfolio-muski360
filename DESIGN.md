@@ -85,7 +85,7 @@ A abertura ocupa no mínimo 100svh. A marca e o menu ficam no topo. Projetos, ap
 
 ## Elevation & Depth
 
-A cena procedural em WebGL se aproxima com a rolagem e se inclina com o ponteiro. Duas sombras quentes separam o nome do gás luminoso. Com pausa, movimento reduzido ou WebGL indisponível, a imagem WebP preserva a composição.
+A cena em WebGL se aproxima com a rolagem e revela o perfil por uma borda líquida de luz âmbar. O ponteiro desloca suavemente as partículas existentes e ondula a borda líquida sobre o perfil. O nome permanece sólido. Duas sombras quentes separam o nome do gás luminoso. Com pausa, movimento reduzido ou WebGL indisponível, a imagem WebP preserva a composição.
 
 ## Shapes
 
