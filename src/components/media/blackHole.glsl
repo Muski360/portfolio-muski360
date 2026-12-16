@@ -87,19 +87,8 @@ float reveal(vec2 uv, out vec3 edge) {
   return mix(film, 1., smoothstep(-.012 * depth, 0., uv.y));
 }
 
-void main() {
-  vec2 pos = gl_FragCoord.xy - vec2(0., extension);
-  vec2 uv = pos / resolution;
-  vec3 edge;
-  float alpha = reveal(uv, edge);
-  if (alpha == 0.) {
-    color = vec4(0.);
-    return;
-  }
-  vec2 p = rotation() * (pos - center()) / radius();
-  float r = length(p);
-  float phase = time * .24 + approach * 1.15;
-  float rim = r - .938;
+vec3 diskLight(vec2 p, float r, float rim) {
+  float phase = time * .24;
   float light = .024 * glow(rim * 1.55) + .12 * glow(rim * 7.0);
   light += .39 * glow(rim * 88.0) + .95 * glow(rim * 340.0);
   light += arc(p, r, 1.035, .115, phase);
@@ -125,14 +114,37 @@ void main() {
   light *= mix(.06, 1.0, smoothstep(.62, .965, r));
   light += front * (.94 - .47 * depth);
   light *= (1.0 + .26 * cos(p.x * 1.68 + phase)) / (1.0 + .105 * x * x);
-  light *= 1.0 + .22 * approach;
 
   // Warm emission with separate falloff for the halo and the hot core.
   light *= smoothstep(.0, .11, light);
   vec3 emission = vec3(2.2, .575, .115) * light;
   emission += vec3(.3, .16, .055) * light * light;
-  vec3 rgb = 1.0 - exp(-emission);
-  rgb *= visibilityAt(uv);
+  return 1.0 - exp(-emission);
+}
+
+void main() {
+  vec2 pos = gl_FragCoord.xy - vec2(0., extension);
+  vec2 uv = pos / resolution;
+  vec3 edge;
+  float alpha = reveal(uv, edge);
+  if (alpha == 0.) {
+    color = vec4(0.);
+    return;
+  }
+  vec2 p = rotation() * (pos - center()) / radius();
+  float r = length(p);
+  float rim = r - .938;
+  float visibility = visibilityAt(uv);
+  vec3 rgb = vec3(0.);
+  if (plasmaStrength > 0.) {
+    rgb = diskLight(p, r, rim) * visibility * plasmaStrength;
+  }
+
+  // Keep the same radius through the eclipse. The liquid film remains
+  // independent, so the profile can pass in front of the last arc.
+  float eclipse = (1. - plasmaStrength) * (1. - smoothstep(.44, .83, progress));
+  float line = glow(rim * 235.) + .17 * glow(rim * 24.);
+  rgb += vec3(1., .38, .085) * line * eclipse * mix(.28, .92, visibility);
   float dither = (hash(gl_FragCoord.xy) - .5) / 180.0;
   color = vec4((vec3(.012 + dither) + rgb + edge) * alpha, alpha);
 }

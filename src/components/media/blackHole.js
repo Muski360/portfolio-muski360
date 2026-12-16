@@ -38,7 +38,7 @@ function compile(gl, vertexSource, fragmentSource) {
     gl.deleteProgram(program)
     return null
   }
-  const names = ['resolution', 'time', 'approach', 'progress', 'reach', 'trail[0]', 'extension', 'density']
+  const names = ['resolution', 'time', 'progress', 'plasmaStrength', 'reach', 'trail[0]', 'extension', 'density']
   const uniforms = Object.fromEntries(names.map(name => [name, gl.getUniformLocation(program, name)]))
   return { program, uniforms }
 }
@@ -57,7 +57,9 @@ export function createRenderer(canvas) {
   return {
     draw(seconds, progress, trail, compact, height) {
       const count = compact ? 8500 : 24000
-      const zoom = progress * (1.5 - 0.5 * progress)
+      // Smoothly eclipse the plasma in the first 44% of the scroll.
+      const t = Math.min(1, progress / 0.44)
+      const strength = 1 - t * t * (3 - 2 * t)
       gl.viewport(0, 0, canvas.width, canvas.height)
       for (const { program, uniforms } of [disk, dust]) {
         gl.useProgram(program)
@@ -65,12 +67,13 @@ export function createRenderer(canvas) {
         gl.uniform1f(uniforms.extension, canvas.height - height)
         gl.uniform1f(uniforms.time, seconds)
         gl.uniform1f(uniforms.progress, progress)
-        gl.uniform1f(uniforms.approach, zoom * (compact ? .36 : .64))
+        gl.uniform1f(uniforms.plasmaStrength, strength)
         gl.uniform1f(uniforms.reach, Math.min(canvas.width * .16, height * .17))
         gl.uniform3fv(uniforms['trail[0]'], trail)
         if (program === disk.program) {
           gl.disable(gl.BLEND)
           gl.drawArrays(gl.TRIANGLES, 0, 3)
+          if (strength === 0) break
         } else {
           // Add light only on visible gas. Keep the liquid mask's alpha.
           gl.enable(gl.BLEND)

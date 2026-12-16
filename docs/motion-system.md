@@ -4,12 +4,16 @@
 
 The opening uses a full-height black hole behind the HTML heading. The
 prerendered picture selects a portrait or landscape WebP. Both are first
-frames of the same shader, rendered with zero time, zoom and pointer offset.
+frames of the same shader, rendered with zero time and scroll progress.
 The home page loads the WebGL 2 renderer only when motion is enabled.
 The static image remains available on context loss or initialization failure.
 
-Scroll position drives the approach without a pinned section. The transparent
-canvas extends 32% below the opening. A shifting threshold in the gas shader
+The orbit keeps its radius and inclination while moving upward at 20% of
+the scroll speed. Plasma and grains fade out over the first 44% of the hero.
+The remaining thin rim fades away by 83%. Reversing direction restores the
+scene at the current scroll position without restarting the orbit.
+
+The transparent canvas extends 32% below the opening. A shifting threshold in the gas shader
 reveals the actual profile underneath, including the animated portrait.
 The second draw pass adds 24,000 orbiting grains (8,500 on narrow screens)
 inside the existing alpha mask. A six-point smoothed pointer trail displaces

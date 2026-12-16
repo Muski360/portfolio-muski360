@@ -5,23 +5,24 @@ precision highp float;
 // drawing buffer continues below zero to uncover the profile underneath.
 uniform vec2 resolution;
 uniform float time;
-uniform float approach;
 uniform float progress;
+uniform float plasmaStrength;
 uniform float reach;
 uniform float extension;
 const int samples = 6;
 uniform vec3 trail[samples];
 
 vec2 center() {
-  return vec2(.5, .5 - .31 * progress) * resolution;
+  // The canvas scrolls with the page. Offset 80% of that travel inside it.
+  return vec2(.5, .5 - .8 * progress) * resolution;
 }
 
 float radius() {
-  return min(.278 * resolution.y, .335 * resolution.x) * (1.0 + approach);
+  return min(.278 * resolution.y, .335 * resolution.x);
 }
 
 mat2 rotation() {
-  float angle = .272 - approach * .055;
+  const float angle = .272;
   float c = cos(angle), s = sin(angle);
   return mat2(c, s, -s, c);
 }

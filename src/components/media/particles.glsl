@@ -30,7 +30,7 @@ void main() {
   vec2 pos = center() + transpose(rotation()) * orbit * radius();
   // Only displace existing grains. Their size and emission are independent
   // of the pointer, including where the displaced orbits cross.
-  float fade = visibilityAt(pos / resolution);
+  float fade = visibilityAt(pos / resolution) * plasmaStrength;
   vec2 push = vec2(0.);
   for (int i = 0; i < samples; ++i) {
     vec2 delta = (pos - trail[i].xy * resolution) / reach;

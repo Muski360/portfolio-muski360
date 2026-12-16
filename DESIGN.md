@@ -85,7 +85,7 @@ A abertura ocupa no mínimo 100svh. A marca e o menu ficam no topo. Projetos, ap
 
 ## Elevation & Depth
 
-A cena em WebGL se aproxima com a rolagem e revela o perfil por uma borda líquida de luz âmbar. O ponteiro desloca suavemente as partículas existentes e ondula a borda líquida sobre o perfil. O nome permanece sólido. Duas sombras quentes separam o nome do gás luminoso. Com pausa, movimento reduzido ou WebGL indisponível, a imagem WebP preserva a composição.
+A órbita mantém o tamanho e sobe a 20% da velocidade da rolagem. O plasma escurece até restar um anel fino, que desaparece atrás da borda líquida do perfil. O ponteiro desloca suavemente as partículas existentes e ondula a borda líquida sobre o perfil. O nome permanece sólido. Duas sombras quentes separam o nome do gás luminoso. Com pausa, movimento reduzido ou WebGL indisponível, a imagem WebP preserva a composição.
 
 ## Shapes
 
@@ -103,4 +103,4 @@ A navegação sublinha a página atual e responde ao ponteiro e ao foco. O link 
 
 ### Don't
 
-- Não prenda a rolagem para completar o zoom.
+- Mantenha a rolagem livre e o raio da órbita constante.

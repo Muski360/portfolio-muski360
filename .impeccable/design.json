@@ -215,7 +215,7 @@
       "Mantenha o foco de teclado visível com contorno de 2px."
     ],
     "donts": [
-      "Não prenda a rolagem para completar o zoom."
+      "Mantenha a rolagem livre e o raio da órbita constante."
     ],
     "rules": []
   }
