@@ -1,4 +1,4 @@
-import { Link, useOutletContext } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Portrait } from '../components/media/Portrait'
 import { Arrow } from '../components/ui/Arrow'
 import { SectionLabel } from '../components/ui/SectionLabel'
@@ -19,9 +19,8 @@ function StackSection() {
           </Link>
         </div>
         <div className="skill-list">
-          {skills.map(({ name, description, category }, index) => (
+          {skills.map(({ name, description, category }) => (
             <div className="skill-row" key={name} data-reveal>
-              <span className="row-index">0{index + 1}</span>
               <div>
                 <h3>{name}</h3>
                 <p>{description}</p>
@@ -35,8 +34,6 @@ function StackSection() {
   )
 }
 export default function AboutPage() {
-  const { age } = useOutletContext()
-
   return (
     <main id="conteudo" tabIndex={-1}>
       <section className="about-hero section">
@@ -45,17 +42,18 @@ export default function AboutPage() {
             <h1 data-reveal="title">
               CURIOSO
               <br />
-              POR NATUREZA.
+              POR NATUREZA<span className="title-dot">.</span>
               <br />
-              <span className="serif-word">Dev por escolha.</span>
+              <span className="serif-word">Dev por escolha<span className="title-dot">.</span></span>
             </h1>
             <p className="about-lead" data-reveal>
-              Sou Murilo Dovigo, tenho {age} anos e moro em Americana, São Paulo.
-              Sou formado em Desenvolvimento de Sistemas pelo SENAI e quero
-              seguir carreira como desenvolvedor full stack.
+              Sou Murilo Dovigo, de Americana, São Paulo. Gosto de entender
+              como as coisas funcionam, experimentar ideias e construir produtos
+              que tenham a minha identidade.
             </p>
+            <p className="about-language">Inglês avançado</p>
             <Link className="small-link" to="#historia">
-              Minha história <span>↓</span>
+              Minha história <Arrow />
             </Link>
           </div>
           <figure className="about-portrait">
@@ -68,45 +66,27 @@ export default function AboutPage() {
         <SectionLabel>MINHA HISTÓRIA</SectionLabel>
         <div className="story-layout">
           <h2 data-reveal="title">
-            APRENDO
+            DO VÍDEO
             <br />
-            <span className="serif-word">construindo.</span>
+            <span className="serif-word">ao código.</span>
           </h2>
           <div>
             <p className="lead-copy">
-              Meu interesse por programação começou cedo, movido pela vontade de
-              entender o que existe por trás das interfaces. Hoje transformo
-              essa curiosidade em sites, sistemas, APIs e projetos acadêmicos.
+              Antes de começar a desenvolver software, eu já editava vídeos.
+              Foi ali que aprendi a prestar atenção no ritmo de um corte e na
+              composição de uma cena.
             </p>
             <p>
-              No SENAI Americana, estudei diferentes etapas do desenvolvimento:
-              levantamento de requisitos, front-end, back-end, bancos de dados,
-              mobile e integração de sistemas. React e Spring Boot são as
-              tecnologias que mais quero aprofundar.
+              Hoje levo esse olhar para as interfaces. Penso no que chama a
+              atenção primeiro e em quanto tempo uma transição deve durar.
+              A curiosidade sobre o que acontece por trás da tela me levou
+              à lógica, aos dados e à programação.
             </p>
             <p>
-              No tempo livre, exploro IA generativa, agentes e automação. Minha
-              experiência anterior com edição de vídeo também influencia meu
-              olhar para composição, ritmo e experiências digitais.
+              Gosto de participar de todo o processo de criação de um produto,
+              das primeiras ideias à implementação. No tempo livre, exploro
+              inteligência artificial, agentes e automação.
             </p>
-          </div>
-        </div>
-        <div className="facts" data-reveal>
-          <div>
-            <span>{age}</span>
-            <p>ANOS</p>
-          </div>
-          <div>
-            <span>04/04</span>
-            <p>TERMOS NO SENAI</p>
-          </div>
-          <div>
-            <span>EN</span>
-            <p>INGLÊS AVANÇADO</p>
-          </div>
-          <div>
-            <span>FULL</span>
-            <p>STACK COMO OBJETIVO</p>
           </div>
         </div>
       </section>

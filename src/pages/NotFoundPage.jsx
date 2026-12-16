@@ -13,7 +13,7 @@ export default function NotFoundPage() {
         <div className="not-found-bottom" data-reveal>
           <div>
             <h1>
-              <span className="sr-only">404 — </span>Página não encontrada.
+              <span className="sr-only">404 — </span>Página não encontrada<span className="title-dot">.</span>
             </h1>
             <p>Confira o endereço ou volte ao início.</p>
           </div>

@@ -10,7 +10,7 @@ export default function ProjectsPage() {
     <main id="conteudo" tabIndex={-1}>
       <section className="work-hero section">
         <div className="work-hero-title">
-          <h1 data-reveal="title">PROJETOS.</h1>
+          <h1 data-reveal="title">PROJETOS<span className="title-dot">.</span></h1>
           <Link
             className="work-jump"
             to="#projetos"

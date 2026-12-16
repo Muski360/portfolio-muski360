@@ -19,9 +19,6 @@
   font: 800 min(10.3vw, 228px)/0.9 var(--display);
   letter-spacing: -0.035em;
 }
-.experience-intro span {
-  color: var(--orange);
-}
 .experience-intro p {
   max-width: 36ch;
   font-size: clamp(16px, 1.35vw, 24px);

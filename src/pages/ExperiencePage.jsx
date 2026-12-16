@@ -37,7 +37,7 @@ export default function ExperiencePage() {
   return (
     <main className="experience" id="conteudo" tabIndex={-1}>
       <header className="experience-intro">
-        <h1 data-reveal="title">EXPERIÊNCIAS<span>.</span></h1>
+        <h1 data-reveal="title">EXPERIÊNCIAS<span className="title-dot">.</span></h1>
         <p>
           Minha experiência vem de projetos individuais e em equipe, da
           concepção de produtos ao desenvolvimento e deploy.

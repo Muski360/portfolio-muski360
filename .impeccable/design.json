@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T23:46:31Z",
+  "generatedAt": "2026-12-16T11:49:41Z",
   "title": "Design System: MUSKI360",
   "extensions": {
     "colorMeta": {
@@ -145,6 +145,16 @@
         "name": "motion-fast",
         "value": "180ms",
         "purpose": "Cor dos controles."
+      },
+      {
+        "name": "motion-response",
+        "value": "320ms",
+        "purpose": "Transições de setas, links e marca."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Curva de aceleração e desaceleração."
       }
     ],
     "breakpoints": [
@@ -159,6 +169,10 @@
       {
         "name": "max-width-1200",
         "value": "1200px"
+      },
+      {
+        "name": "max-height-landscape",
+        "value": "520px"
       }
     ]
   },
@@ -169,7 +183,7 @@
       "refersTo": "hero-name",
       "description": "Assinatura da abertura.",
       "html": "<div class=\"ds-name\">MURILO DOVIGO<span>.</span></div>",
-      "css": ".ds-name{background:#030303;color:#f8f6f0;font:800 min(14vw,26svh,315px)/.84 var(--display,Barlow,Impact,sans-serif);letter-spacing:-.035em;text-align:center;text-shadow:0 2px .1em #321000a3,0 1px .035em #2609009c}.ds-name span{color:var(--orange,#f45b35)}"
+      "css": ".ds-name{background:#030303;color:#f8f6f0;font:800 min(14vw,26svh,315px)/.84 'Muski Title',var(--display,Barlow,Impact,sans-serif);letter-spacing:-.035em;text-align:center;text-shadow:0 2px .1em #321000a3,0 1px .035em #2609009c}.ds-name span{color:var(--orange,#f45b35)}"
     },
     {
       "name": "Projetos",

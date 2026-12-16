@@ -40,7 +40,7 @@ export default function HomePage() {
         <BlackHoleScene />
         <h1 className="hero-name" data-reveal="name" aria-label="Murilo Dovigo">
           <span>{nameLetters('Murilo')}</span>{' '}
-          <span>{nameLetters('Dovigo')}<span className="name-dot">.</span></span>
+          <span>{nameLetters('Dovigo')}<span className="title-dot">.</span></span>
         </h1>
         <div className="hero-bottom">
           <Link className="hero-project-link" to="/projetos">
