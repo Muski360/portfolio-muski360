@@ -89,7 +89,7 @@ A órbita mantém o tamanho e sobe a 20% da velocidade da rolagem. O plasma escu
 
 ## Shapes
 
-A elipse inclinada atravessa o círculo da marca. A seta circular e o botão arredondado do currículo contrastam com os marcadores quadrados e as divisórias retas.
+Na marca, o arco superior se prolonga em um disco horizontal de pontas finas. Um espaço aberto separa o arco inferior. Os traços internos aparecem apenas em tamanhos grandes. A seta circular e o botão arredondado do currículo contrastam com os marcadores quadrados e as divisórias retas.
 
 ## Components
 

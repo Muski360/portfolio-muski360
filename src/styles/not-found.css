@@ -5,13 +5,16 @@
   margin: 0 auto;
   height: auto;
   display: grid;
-  grid-template-columns: 1fr 1.15fr 1fr;
+  grid-template-columns: 1fr 1.75fr 1fr;
   align-items: center;
   gap: 0;
 }
 .not-found-composition .orbit-mark {
   width: 100%;
-  color: var(--orange);
+  height: auto;
+  min-width: 0;
+  /* Align the horizon with the optical center of the Barlow digits. */
+  transform: translateY(7%);
 }
 .not-found-bottom {
   display: flex;
@@ -54,7 +57,7 @@
   .not-found-composition {
     height: 300px;
     width: 100%;
-    grid-template-columns: 1fr 1.15fr 1fr;
+    grid-template-columns: 1fr 1.75fr 1fr;
   }
   .error-digit {
     font-size: 31vw;

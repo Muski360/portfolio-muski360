@@ -52,9 +52,9 @@
   vertical-align: top;
 }
 .brand .orbit-mark {
-  width: 34px;
-  height: 34px;
-  color: var(--orange);
+  width: 52px;
+  height: auto;
+  flex: none;
 }
 .desktop-nav {
   margin-left: auto;
@@ -269,8 +269,7 @@
   grid-column: auto;
 }
 .footer-bottom .orbit-mark {
-  width: 24px;
-  height: 24px;
+  width: 44px;
 }
 
 .fallback-nav {
@@ -374,8 +373,7 @@
     font-size: 25px;
   }
   .brand .orbit-mark {
-    width: 30px;
-    height: 30px;
+    width: 44px;
   }
   .header-controls {
     margin-left: auto;

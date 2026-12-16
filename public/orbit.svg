@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" fill="#f45b35">
+  <title>MUSKI360</title>
+  <style>
+    @media (max-width: 95px) {
+      .detail { display: none }
+    }
+  </style>
+
+  <!-- Light from the far side of the disk bends above the horizon. -->
+  <path fill-rule="evenodd" d="
+    M 0 62
+    C 56 59 60 58 68 40
+    C 78 16 96 5 120 5
+    C 146 5 165 20 173 42
+    C 179 58 187 59 240 61
+    Q 188 66 117 66
+    Q 51 66 0 62 Z
+    M 76 59
+    C 83 56 81 44 92 33
+    C 107 17 133 17 148 33
+    C 158 43 158 54 163 58
+    Q 117 60 76 59 Z
+    M 82 28 C 93 13 113 7 137 14 C 115 10 97 15 82 28 Z
+    M 143 14 C 166 25 163 48 181 55 C 161 50 166 30 143 14 Z"/>
+  <!-- The underside sits clear of the disk. -->
+  <path fill-rule="evenodd" d="
+    M 70 73 L 84 72
+    C 94 108 146 109 156 72
+    L 170 71
+    C 161 127 80 130 70 73 Z
+    M 77 84 C 88 104 108 114 132 110 C 109 116 84 104 77 84 Z
+    M 109 105 Q 133 108 146 94 Q 134 109 109 105 Z"/>
+
+  <g class="detail">
+    <path d="
+      M 86 60 C 88 39 103 26 120 26 C 99 29 91 44 89 60 Z
+      M 121 26 C 139 26 153 41 154 59 L 152 59 C 150 41 139 29 121 26 Z
+      M 89 72 C 100 100 139 100 151 71 C 143 102 99 104 89 72 Z"/>
+    <path d="
+      M 19 59 Q 60 58 66 46 Q 60 56 54 58 Z
+      M 173 47 C 178 55 183 57 212 58 Q 176 59 173 47 Z
+      M 17 65 Q 71 68 124 68 Q 43 69 17 65 Z
+      M 147 68 L 224 64 Q 209 68 147 68 Z"/>
+  </g>
+</svg>
