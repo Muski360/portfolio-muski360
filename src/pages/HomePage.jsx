@@ -4,6 +4,12 @@ import { Portrait } from '../components/media/Portrait'
 import { Arrow } from '../components/ui/Arrow'
 import { TextLink } from '../components/ui/TextLink'
 
+function nameLetters(word) {
+  return [...word].map((letter, index) => (
+    <span className="name-letter" key={index}>{letter}</span>
+  ))
+}
+
 function PortfolioOverview() {
   return (
     <section className="portfolio-overview" aria-label="Explore o portfólio">
@@ -31,8 +37,9 @@ export default function HomePage() {
     <main id="conteudo" tabIndex={-1}>
       <section className="home-hero" id="inicio">
         <BlackHoleScene />
-        <h1 className="hero-name" data-reveal="name">
-          Murilo <span>Dovigo<span className="name-dot">.</span></span>
+        <h1 className="hero-name" data-reveal="name" aria-label="Murilo Dovigo">
+          <span>{nameLetters('Murilo')}</span>{' '}
+          <span>{nameLetters('Dovigo')}<span className="name-dot">.</span></span>
         </h1>
         <div className="hero-bottom">
           <Link className="hero-project-link" to="/projetos">

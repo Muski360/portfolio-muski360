@@ -77,7 +77,7 @@ O laranja liga o símbolo orbital, o ponto final, a seta e o índice do portfól
 
 ## Typography
 
-Barlow Condensed ExtraBold dá forma ao nome e aos títulos. Georgia em itálico destaca trechos curtos. DM Sans conduz a leitura e DM Mono identifica seções e legendas.
+O nome usa Muski Title, um recorte variável da Barlow Condensed com pesos de 600 a 800. Os demais títulos usam Barlow Condensed ExtraBold. Georgia em itálico destaca trechos curtos. DM Sans conduz a leitura e DM Mono identifica seções e legendas.
 
 ## Layout
 
@@ -85,7 +85,7 @@ A abertura ocupa no mínimo 100svh. A marca e o menu ficam no topo. Projetos, ap
 
 ## Elevation & Depth
 
-A órbita mantém o tamanho e sobe a 20% da velocidade da rolagem. O plasma escurece até restar um anel fino, que desaparece atrás da borda líquida do perfil. O ponteiro desloca suavemente as partículas existentes e ondula a borda líquida sobre o perfil. O nome permanece sólido. Duas sombras quentes separam o nome do gás luminoso. Com pausa, movimento reduzido ou WebGL indisponível, a imagem WebP preserva a composição.
+A órbita mantém o tamanho e sobe a 20% da velocidade da rolagem. O plasma escurece até restar um anel fino, que desaparece atrás da borda líquida do perfil. O ponteiro desloca suavemente as partículas existentes e ondula a borda líquida sobre o perfil. A letra sob o cursor ganha peso, com uma resposta mais leve nas vizinhas. O espaçamento permanece fixo. Duas sombras quentes separam o nome do gás luminoso. Com pausa, movimento reduzido ou WebGL indisponível, a imagem WebP preserva a composição.
 
 ## Shapes
 

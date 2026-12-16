@@ -18,7 +18,10 @@ reveals the actual profile underneath, including the animated portrait.
 The second draw pass adds 24,000 orbiting grains (8,500 on narrow screens)
 inside the existing alpha mask. A six-point smoothed pointer trail displaces
 existing grains and bends the liquid boundary over the profile. Grain count,
-brightness, size and the HTML lettering stay independent of the pointer.
+brightness and size stay independent of the pointer. On hover, the title uses a
+fixed-advance variable subset of Barlow Condensed. The hovered letter
+reaches weight 800, its neighbors reach 680 and all return to 600 on exit.
+This interaction is independent of scroll and the WebGL renderer.
 Touch taps get a short impulse without capturing scroll. The renderer limits
 draws to 60 fps, reduces resolution after sustained slow frames, and suspends
 when the page is hidden or the canvas leaves the viewport. Global pause and

@@ -50,13 +50,36 @@
   background: #030303;
 }
 
+@font-face {
+  font-family: 'Muski Title';
+  src: url('/fonts/MuskiTitle.woff2') format('woff2');
+  font-weight: 600 800;
+  font-display: swap;
+}
+
 .hero-name {
-  font: 800 min(14vw, 26svh, 315px)/.84 var(--display);
+  font: 600 min(14vw, 26svh, 315px)/.84 'Muski Title', var(--display);
   text-align: center;
   letter-spacing: -.035em;
   text-transform: uppercase;
   white-space: nowrap;
   text-shadow: 0 2px .1em #321000a3, 0 1px .035em #2609009c;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-motion='playing'] .name-letter {
+    transition: font-weight 480ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  [data-motion='playing'] .name-letter:has(+ .name-letter:hover),
+  [data-motion='playing'] .name-letter:hover + .name-letter {
+    font-weight: 680;
+  }
+
+  [data-motion='playing'] .name-letter:hover {
+    font-weight: 800;
+    transition-duration: 230ms;
+  }
 }
 
 .name-dot {
