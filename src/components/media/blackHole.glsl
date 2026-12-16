@@ -16,10 +16,10 @@ float plasma(float along, float across, float phase) {
   vec2 flow = vec2(along * 1.35 - phase, across * 3.0);
   float eddy = noise(flow * vec2(.62, 1.2));
   flow.y += .55 * eddy + .13 * noise(flow * 3.0);
-  flow.x -= phase * (.3 + .18 * across);
+  flow.x -= phase * (.4 + .28 * across);
   float streak = noise(flow * vec2(1.8, 4.0));
-  float thread = noise(flow * vec2(3.7, 11.0));
-  float fine = noise(flow * vec2(7.0, 23.0));
+  float thread = noise(flow * vec2(3.7, 11.0) + vec2(.58 * phase, 0.));
+  float fine = noise(flow * vec2(7.0, 23.0) - vec2(1.18 * phase, 0.));
   float light = .55 * eddy + .62 * streak + .44 * thread + .2 * fine;
   return light * light;
 }
@@ -89,10 +89,10 @@ float reveal(vec2 uv, out vec3 edge) {
 
 vec3 diskLight(vec2 p, float r, float rim) {
   float phase = time * .24;
-  float light = .024 * glow(rim * 1.55) + .12 * glow(rim * 7.0);
-  light += .39 * glow(rim * 88.0) + .95 * glow(rim * 340.0);
-  light += arc(p, r, 1.035, .115, phase);
-  light += .69 * arc(vec2(p.x, -p.y), r, .998, .068, -phase);
+  float light = .015 * glow(rim * 1.55) + .085 * glow(rim * 7.0);
+  float width = mix(.76, 1., plasmaStrength);
+  light += arc(p, r, 1.055, .121 * width, phase);
+  light += .62 * arc(vec2(p.x, -p.y), r, 1.015, .07 * width, -phase);
 
   // The near side passes in front of the black core. Perspective compresses
   // its thickness toward the center, while the long tails fade into space.
@@ -111,14 +111,18 @@ vec3 diskLight(vec2 p, float r, float rim) {
   // Cartesian coordinates so the glow never jumps at the angle seam.
   vec2 orbit = vec2(cos(phase), sin(phase));
   light *= (1.0 + .52 * glow(length(p - orbit) * 2.9));
-  light *= mix(.06, 1.0, smoothstep(.62, .965, r));
-  light += front * (.94 - .47 * depth);
+  light *= smoothstep(.92, 1.015, r);
+  light += front * (.95 - .76 * depth);
   light *= (1.0 + .26 * cos(p.x * 1.68 + phase)) / (1.0 + .105 * x * x);
 
-  // Warm emission with separate falloff for the halo and the hot core.
-  light *= smoothstep(.0, .11, light);
-  vec3 emission = vec3(2.2, .575, .115) * light;
-  emission += vec3(.3, .16, .055) * light * light;
+  // The approaching limb is hotter. Keep a gap between the two lensed arcs.
+  float approach = 1. - smoothstep(-1.45, 1.25, p.x);
+  float filaments = glow(rim * 315.) * (1.12 + .52 * p.y)
+                  + glow((rim + .031) * 470.) * (.41 - .24 * p.y);
+  light *= mix(.64, 1.34, approach) * smoothstep(.0, .10, light);
+  light += filaments * (.62 + .51 * approach);
+  vec3 emission = mix(vec3(1.95, .34, .052), vec3(2.25, .75, .19), approach) * light;
+  emission += vec3(.3, .2, .11) * light * light;
   return 1.0 - exp(-emission);
 }
 
@@ -142,9 +146,17 @@ void main() {
 
   // Keep the same radius through the eclipse. The liquid film remains
   // independent, so the profile can pass in front of the last arc.
-  float eclipse = (1. - plasmaStrength) * (1. - smoothstep(.44, .83, progress));
+  float eclipse = (1. - plasmaStrength) * (1. - smoothstep(.68, .83, progress));
   float line = glow(rim * 235.) + .17 * glow(rim * 24.);
   rgb += vec3(1., .38, .085) * line * eclipse * mix(.28, .92, visibility);
+  if (eclipse > 0.) {
+    // Sweep clockwise, then let the actual rim/film intersection catch the light.
+    float angle = mix(2.55, -.15, smoothstep(.39, .71, progress));
+    float spot = glow(8. * length(p - .938 * vec2(cos(angle), sin(angle))));
+    float contact = smoothstep(.55, .68, progress) * glow(16. * rim) * step(0., p.x);
+    edge *= 1. + 4. * contact * eclipse;
+    rgb += vec3(1., .61, .24) * eclipse * spot * (.57 + line);
+  }
   float dither = (hash(gl_FragCoord.xy) - .5) / 180.0;
   color = vec4((vec3(.012 + dither) + rgb + edge) * alpha, alpha);
 }

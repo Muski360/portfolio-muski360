@@ -11,20 +11,20 @@ export const projects = [
     color: '#f45b35',
     graphic: 'court',
     description:
-      'Plataforma para criação e gerenciamento de campeonatos de vôlei de praia. O sistema reúne usuários, times, jogadores, fases, partidas, resultados e classificação.',
+      'Como organizar um campeonato sem perder o controle das equipes, partidas e classificações? Criei o Mentup para reunir tudo em um só sistema. Trabalhei sozinho, do levantamento de requisitos e da prototipagem ao deploy.',
     technologies: ['PHP 8.3', 'PostgreSQL', 'JavaScript', 'Docker', 'Apache'],
     repository: 'https://github.com/Muski360/Mentup',
     video: '/media/mentup.mp4',
     poster: '/media/mentup-poster.webp',
     mediaAlt: 'Interface real do Mentup, plataforma para organizar campeonatos',
-    detailTitle: ['Do cadastro', 'ao resultado.'],
+    detailTitle: ['Um campeonato inteiro,', 'do cadastro à final.'],
     detailText:
-      'Autenticação, banco relacional e regras de negócio conectam cada etapa do campeonato em um só sistema.',
+      'Modelei as relações entre equipes, fases e partidas no PostgreSQL. A cada resultado, o sistema calcula quem avança.',
     features: [
-      ['Geração automática', 'Geração automática de partidas e fases.'],
+      ['Organização da tabela', 'O sistema gera as fases e os confrontos automaticamente.'],
       ['Formatos de disputa', 'Grupos, pontos corridos e mata-mata.'],
-      ['Usuários e dados', 'Autenticação e modelagem relacional.'],
-      ['Partidas e classificação', 'Resultados por sets e avanço automático.'],
+      ['Participantes', 'Cadastro de usuários, times e jogadores.'],
+      ['Placar', 'Registro dos resultados de cada set.'],
     ],
   },
   {
@@ -39,11 +39,11 @@ export const projects = [
     website: 'https://autenticai-web.muski.workers.dev/',
     repository: 'https://github.com/Muski360/AutenticAI',
     description:
-      'Desenvolvi o AutenticAI para ajudar quem lê uma notícia ou recebe uma mensagem a verificar as informações com inteligência artificial.',
+      'O AutenticAI ajuda a verificar informações usando inteligência artificial e pesquisa na web. Fui responsável pelo back-end e pela modelagem do banco de dados da plataforma.',
     technologies: ['Next.js', 'Flutter', 'Supabase', 'PostgreSQL', 'Cloudflare'],
-    detailTitle: ['Da dúvida', 'à pesquisa.'],
+    detailTitle: ['Uma segunda leitura', 'antes de compartilhar.'],
     detailText:
-      'O AutenticAI combina buscas na web com modelos de linguagem para analisar uma afirmação à luz do que as fontes publicaram.',
+      'Quem recebe uma mensagem pode consultar as fontes e conferir a justificativa da análise antes de repassá-la.',
     features: [
       ['Pesquisa na web', 'APIs de pesquisa encontram materiais sobre o assunto.'],
       ['Análise com IA', 'Modelos de linguagem comparam a informação com os resultados da busca.'],
@@ -57,17 +57,17 @@ export const projects = [
     role: 'Idealização · Metodologia · Front-end',
     contribution:
       'Idealizei o Kernel, defini a metodologia do projeto e desenvolvi grande parte da interface da plataforma.',
-    category: 'Desenvolvimento de software com IA',
+    category: 'Prototipagem com IA',
     type: 'Aplicação web · MVP',
     color: '#b6ff3b',
     website: 'https://kernel-landing.muski.workers.dev/',
     repository: 'https://github.com/Muski360/Kernel',
     description:
-      'Participei da criação do Kernel, uma plataforma que usa IA para transformar requisitos de software em protótipos que a equipe pode avaliar e aprovar.',
+      'O Kernel nasceu de uma ideia minha para aproximar o levantamento de requisitos da prototipagem. Criei a metodologia e desenvolvi grande parte do front-end para que a equipe pudesse avaliar a proposta antes de avançar.',
     technologies: ['Next.js', 'Node.js', 'Fastify', 'PostgreSQL', 'Supabase', 'Cloudflare'],
-    detailTitle: ['Da ideia', 'ao protótipo.'],
+    detailTitle: ['Antes da primeira', 'linha de código.'],
     detailText:
-      'Ajudei a estruturar as etapas do projeto, desde as primeiras perguntas sobre o produto até a aprovação da proposta.',
+      'A equipe descreve o produto em uma conversa. A IA transforma os requisitos em um protótipo que pode ser revisado antes da implementação.',
     features: [
       ['Requisitos', 'A equipe registra o que o software precisa fazer.'],
       ['Prototipagem', 'O protótipo dá forma aos requisitos para facilitar a revisão.'],

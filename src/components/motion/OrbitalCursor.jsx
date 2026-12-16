@@ -40,7 +40,7 @@ export function OrbitalCursor() {
           const box = link.getBoundingClientRect()
           const dx = box.left + box.width / 2 - x
           const dy = box.top + box.height / 2 - y
-          const pull = Math.min(.35, 12 / Math.max(1, Math.hypot(dx, dy)))
+          const pull = Math.min(.22, 7 / Math.max(1, Math.hypot(dx, dy)))
           targetX += dx * pull
           targetY += dy * pull
         }

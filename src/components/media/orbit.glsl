@@ -22,7 +22,9 @@ float radius() {
 }
 
 mat2 rotation() {
-  const float angle = .272;
+  // The delayed sample tilts both the gas and the grains around the fixed core.
+  vec3 hand = trail[samples - 1];
+  float angle = .272 + .065 * (hand.y - .5) * hand.z * float(samples);
   float c = cos(angle), s = sin(angle);
   return mat2(c, s, -s, c);
 }

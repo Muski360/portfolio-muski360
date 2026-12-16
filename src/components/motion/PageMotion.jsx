@@ -37,11 +37,17 @@ export function PageMotion({ children }) {
             }
             continue
           }
+          if (target.dataset.reveal === 'court') {
+            target.dataset.drawn = ''
+            observer.unobserve(target)
+            continue
+          }
           if (seen.current.has(target)) continue
           seen.current.add(target)
           // History, deep links and keyboard focus must never wait for a reveal.
           if (
-            document.hidden || target.contains(document.activeElement) ||
+            document.hidden || document.documentElement.matches('.eclipse, .eclipse-history') ||
+            target.contains(document.activeElement) ||
             (window.scrollY > 0 && target.getBoundingClientRect().top < 24)
           ) {
             observer.unobserve(target)

@@ -12,15 +12,31 @@ export function ProjectCase({ project, index }) {
       <div className="section project-heading">
         <div className="project-title-row">
           <h2 data-reveal="title">{project.name}</h2>
-          <p>
-            {project.category}
+          <div className="project-meta">
+            <p>{project.category}</p>
             <span>{project.type}</span>
-          </p>
+            <div className="project-links">
+              {project.website && (
+                <TextLink href={project.website} external>
+                  Acessar site
+                </TextLink>
+              )}
+              {project.repository && (
+                <TextLink href={project.repository} external>
+                  Ver no GitHub
+                </TextLink>
+              )}
+            </div>
+          </div>
         </div>
       </div>
       <div className="project-stage">
         {project.graphic === 'court' && (
-          <div className="court-lines" aria-hidden="true" />
+          <svg className="court-lines" data-reveal="court" aria-hidden="true" viewBox="0 0 1000 500" preserveAspectRatio="none">
+            <path pathLength="1" d="M0 500V0H1000" />
+            <path pathLength="1" d="M1000 0V500H0" />
+            <path pathLength="1" d="M500 0V500" />
+          </svg>
         )}
         {project.video || project.poster ? (
           <ProjectPreview project={project} />
@@ -52,18 +68,6 @@ export function ProjectCase({ project, index }) {
         <div>
           <p>{project.description}</p>
           <div className="tech-line">{project.technologies.join(' · ')}</div>
-        </div>
-        <div className="project-links">
-          {project.website && (
-            <TextLink href={project.website} external>
-              Acessar site
-            </TextLink>
-          )}
-          {project.repository && (
-            <TextLink href={project.repository} external>
-              Ver no GitHub
-            </TextLink>
-          )}
         </div>
       </div>
       <div className="project-details section">

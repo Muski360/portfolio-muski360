@@ -1,0 +1,56 @@
+/* A single moving ellipse cuts the old frame, the hot edge and the new frame. */
+@property --eclipse-travel {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: -120%;
+}
+
+@keyframes eclipse-pass {
+  from { --eclipse-travel: -120%; }
+  to { --eclipse-travel: 36%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.eclipse::view-transition {
+    pointer-events: none;
+  }
+  html.eclipse::view-transition-group(root) {
+    animation: none;
+  }
+  html.eclipse::view-transition-image-pair(root),
+  html.eclipse::view-transition-old(root),
+  html.eclipse::view-transition-new(root) {
+    --arc: ellipse 116% 145% at var(--eclipse-travel) 50%;
+    animation: eclipse-pass 560ms cubic-bezier(.52, .02, .38, 1) both;
+    mix-blend-mode: normal;
+  }
+  html.eclipse::view-transition-image-pair(root) {
+    background: radial-gradient(var(--arc), #070301 83%, #1a0803 88%, #55200b 92%, #230a03 92.3%,
+      #612006 97%, #ff8a2b 99.4%, #fff1cb 99.83%, #ff7027 100%);
+  }
+  html.eclipse::view-transition-old(root) {
+    mask-image: radial-gradient(var(--arc), transparent 99.85%, black 100%);
+  }
+  html.eclipse::view-transition-new(root) {
+    mask-image: radial-gradient(var(--arc), black 76%, transparent 83%);
+  }
+  .eclipse-history .site-shell::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    --arc: ellipse 116% 145% at var(--eclipse-travel) 50%;
+    background: radial-gradient(var(--arc),
+      transparent 89%, #ff943e80 99.6%, transparent 100%);
+    animation: eclipse-pass 300ms var(--ease-out) both;
+  }
+  @media (max-width: 650px) {
+    .eclipse-history .site-shell::before,
+    html.eclipse::view-transition-image-pair(root),
+    html.eclipse::view-transition-old(root),
+    html.eclipse::view-transition-new(root) {
+      --arc: ellipse 145% 116% at 50% calc(100% - var(--eclipse-travel));
+    }
+  }
+}

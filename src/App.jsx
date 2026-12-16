@@ -19,7 +19,7 @@ const pages = {
 export default function App({ serverLocation }) {
   const Router = serverLocation ? StaticRouter : BrowserRouter
   return (
-    <Router location={serverLocation}>
+    <Router location={serverLocation} useTransitions={false}>
       <MotionProvider>
         <OrbitalCursor />
         <Routes>

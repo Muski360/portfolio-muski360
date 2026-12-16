@@ -7,7 +7,9 @@ void main() {
   float b = hash(vec2(id, 61.3));
   float c = hash(vec2(id, 32.5));
   float seed = hash(vec2(id, 75.1));
-  float angle = 6.2831853 * a + time * (.12 + .19 * b);
+  // A sparse, soft foreground passes the two denser, slower layers.
+  float layer = seed > .955 ? 1. : (seed > .56 ? .5 : 0.);
+  float angle = 6.2831853 * a + time * (.11 + .14 * (1. - b) + .16 * layer);
   vec2 orbit;
   float opacity;
   if (id < 0.42 * density) {
@@ -28,18 +30,22 @@ void main() {
   }
 
   vec2 pos = center() + transpose(rotation()) * orbit * radius();
-  // Only displace existing grains. Their size and emission are independent
-  // of the pointer, including where the displaced orbits cross.
   float fade = visibilityAt(pos / resolution) * plasmaStrength;
   vec2 push = vec2(0.);
+  vec2 drift = (trail[0].xy - trail[samples - 1].xy) * resolution / reach;
+  drift /= max(1., length(drift));
   for (int i = 0; i < samples; ++i) {
     vec2 delta = (pos - trail[i].xy * resolution) / reach;
-    push += delta * exp(-3.5 * dot(delta, delta)) * trail[i].z;
+    vec2 tangent = vec2(-delta.y, delta.x);
+    float weight = exp(-3.5 * dot(delta, delta)) * trail[i].z;
+    push += (.44 * delta + .93 * tangent + .24 * drift) * weight;
   }
-  // A continuous radial gradient avoids piling grains onto a hard rim.
-  pos += reach * push * (.85 + .55 * c);
-  float energy = opacity * (.13 + .63 * seed) * fade;
-  tint = vec4(mix(vec3(1., .32, .055), vec3(1., .92, .64), seed * seed), energy);
-  gl_PointSize = clamp((.65 + seed * seed * 1.65) * resolution.y / 900., 1., 5.);
+  pos += reach * push * (.62 + .72 * layer);
+  float approach = 1. - smoothstep(-1.6, 1.6, orbit.x);
+  float energy = opacity * (.16 + .53 * seed) * fade * (.53 + .65 * approach);
+  if (layer == 1.) energy *= .46;
+  tint = vec4(mix(vec3(1., .29, .045), vec3(1., .94, .72), seed * approach), energy);
+  float size = .85 + layer * layer * 2.65;
+  gl_PointSize = clamp(size * resolution.y / 900., 1., 6.);
   gl_Position = vec4(2. * (pos + vec2(0., extension)) / vec2(resolution.x, resolution.y + extension) - 1., 0., 1.);
 }

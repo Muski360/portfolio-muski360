@@ -66,7 +66,7 @@
   font-size: 14px;
 }
 .film-pause span {
-  font: 8px var(--mono);
+  font: 11px var(--mono);
 }
 .film-pause:disabled {
   opacity: 0.8;

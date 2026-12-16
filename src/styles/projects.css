@@ -1,39 +1,89 @@
+.work-hero {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  align-items: center;
+  gap: 6%;
+  padding-block: clamp(22px, 1.7vw, 40px);
+}
+.work-hero h1 {
+  font: 800 min(10.8vw, 238px)/0.88 var(--display);
+  letter-spacing: -0.035em;
+}
+.project-index {
+  border-top: 1px solid var(--ink);
+}
+.project-index a {
+  display: grid;
+  grid-template-columns: 24px 0.9fr 1.6fr auto;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  min-height: 48px;
+  padding-block: 6px;
+}
+.project-index strong {
+  font-size: clamp(19px, 1.6vw, 30px);
+  letter-spacing: -0.03em;
+  font-weight: 550;
+}
+.project-index span:not(.row-index) {
+  font-size: 14px;
+  color: var(--muted);
+}
+.project-index .arrow {
+  width: 34px;
+  height: 34px;
+  padding: 6px;
+  border-radius: 50%;
+}
+.project-index .arrow path {
+  transform-origin: center;
+  transform: rotate(45deg);
+}
+.project-index a:is(:hover, :focus-visible) .arrow {
+  background: var(--project-color);
+}
 .project-case {
   background: var(--project-color);
   color: var(--ink);
   overflow: clip;
 }
 .project-heading {
-  padding-bottom: 22px;
-  padding-top: 65px;
+  padding-block: clamp(26px, 2.2vw, 60px) 16px;
 }
 .project-title-row {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: flex-end;
-  gap: 40px;
-  padding-top: 0;
+  gap: 32px;
 }
 .project-title-row h2 {
-  font: 800 clamp(130px, 21vw, 340px)/0.85 var(--display);
-  letter-spacing: -0.04em;
-  margin-left: -0.015em;
+  font: 800 min(12vw, 250px)/0.85 var(--display);
+  letter-spacing: -0.035em;
   text-transform: uppercase;
 }
-#autenticai .project-title-row h2 {
-  font-size: min(15vw, 260px);
+.project-meta {
+  width: 32%;
 }
-.project-title-row > p {
-  font: 13px/1.5 var(--mono);
-  padding-bottom: 12px;
-  flex-shrink: 0;
-  max-width: 230px;
-  white-space: normal;
+.project-meta p {
+  font-size: clamp(18px, 1.6vw, 30px);
+  font-weight: 550;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
 }
-.project-title-row > p > span {
+.project-meta > span {
   display: block;
-  font: 11px/1.5 var(--body);
-  margin-top: 22px;
+  margin: 8px 0 12px;
+  font: 12px/1.5 var(--mono);
+}
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+}
+.project-links .text-link {
+  gap: 16px;
+  min-height: 44px;
 }
 .project-stage {
   position: relative;
@@ -41,22 +91,25 @@
   padding: 75px 16% 100px;
   isolation: isolate;
 }
+#mentup .project-stage {
+  --entry-lift: 8px;
+  padding-top: clamp(30px, 3vw, 72px);
+}
 .court-lines {
   position: absolute;
-  inset: 45px 5% 15px;
-  border: 1px solid #a0341b;
-  transform: perspective(1100px) rotateX(27deg) rotateZ(-8deg);
+  width: 90%;
+  height: 89%;
+  top: 0;
+  left: 5%;
+  overflow: visible;
+  fill: none;
+  stroke: #86280f;
+  stroke-width: 1.3;
+  transform: perspective(2100px) rotateX(15deg) rotateZ(-4deg);
   z-index: -1;
 }
-.court-lines::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  width: 1px;
-  background: transparent;
-  border-left: 1px dashed #a0341b;
-  top: -20px;
-  bottom: -20px;
+.court-lines path:last-child {
+  stroke-width: 2;
 }
 .project-screen {
   position: relative;
@@ -107,7 +160,7 @@
   align-items: center;
   background: var(--ink);
   color: var(--paper);
-  font: 8px var(--mono);
+  font: 11px var(--mono);
   padding: 0 12px;
   min-height: 35px;
 }
@@ -123,7 +176,7 @@
 }
 .project-summary {
   display: grid;
-  grid-template-columns: 0.5fr 2fr 1fr;
+  grid-template-columns: 1fr 3fr;
   gap: 6%;
   align-items: center;
   padding-top: 35px;
@@ -135,7 +188,7 @@
   letter-spacing: -0.07em;
 }
 .project-summary > div > p {
-  max-width: 650px;
+  max-width: 50ch;
   font-size: clamp(19px, 2vw, 28px);
   line-height: 1.35;
   letter-spacing: -0.025em;
@@ -143,11 +196,6 @@
 .tech-line {
   font: 12px/1.7 var(--mono);
   margin-top: 20px;
-}
-.project-links {
-  display: grid;
-  justify-self: end;
-  white-space: nowrap;
 }
 .project-details {
   display: grid;
@@ -184,7 +232,7 @@
   padding-top: 0;
 }
 .feature-list li > span {
-  font: 10px var(--mono);
+  font: 11px var(--mono);
   padding-top: 8px;
 }
 .feature-list h4 {
@@ -193,45 +241,9 @@
   letter-spacing: -0.04em;
 }
 .feature-list p {
-  font-size: 12px;
+  font-size: 14px;
   margin-top: 5px;
   color: var(--muted);
-}
-.work-hero-title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 0 0 30px;
-  gap: 24px;
-}
-.work-hero h1 {
-  letter-spacing: -0.035em;
-  font: 800 clamp(100px, 17.5vw, 300px)/0.85 var(--display);
-  white-space: nowrap;
-}
-.work-jump {
-  background: var(--orange);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 90px;
-  height: 90px;
-}
-.work-jump .arrow {
-  transform: rotate(90deg);
-  width: 42px;
-  height: 42px;
-}
-.work-hero-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 30px;
-}
-.work-hero-bottom > p {
-  font-size: 16px;
-  max-width: 540px;
 }
 .experiments-section {
   padding-top: 50px;
@@ -262,7 +274,7 @@
   letter-spacing: -0.01em;
 }
 .experiment-list p {
-  font-size: 13px;
+  font-size: 14px;
   max-width: 470px;
   color: var(--muted);
 }
@@ -276,7 +288,7 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font: 10px/1.6 var(--mono);
+  font: 11px/1.6 var(--mono);
   min-height: 35px;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -285,16 +297,13 @@
 .repo-links a:hover {
   color: #b13b20;
 }
-.work-hero {
-  padding-block: 45px 60px;
-}
 .screen-bar > a {
   display: flex;
   align-items: center;
   gap: 10px;
   min-height: 44px;
   padding-inline: 8px;
-  font-size: 10px;
+  font-size: 11px;
 }
 .screen-bar > a > span {
   font: 22px/1 var(--body);
@@ -381,11 +390,8 @@
     min-height: 0;
     padding: 65px 12% 90px;
   }
-  .project-title-row > p {
-    font-size: 11px;
-  }
   .project-summary {
-    grid-template-columns: 0.4fr 1.7fr 1fr;
+    grid-template-columns: 1fr 4fr;
     gap: 5%;
   }
   .project-number {
@@ -399,18 +405,15 @@
   .project-heading {
     padding-bottom: 20px;
   }
-  .project-title-row {
-    gap: 25px;
+  .work-hero {
+    grid-template-columns: 1fr;
+    gap: 18px;
   }
-  .project-title-row h2 {
-    font-size: 21vw;
+  .work-hero h1 {
+    font-size: 15vw;
   }
-  .project-title-row > p {
-    font-size: 9px;
-    max-width: 160px;
-  }
-  .project-title-row > p > span {
-    font-size: 10px;
+  .project-meta {
+    width: 40%;
   }
   .project-stage {
     padding: 45px 10% 75px;
@@ -420,10 +423,6 @@
     padding-bottom: 40px;
     grid-template-columns: 65px 1fr;
     gap: 25px;
-  }
-  .project-links {
-    grid-column: 2;
-    justify-self: start;
   }
   .project-number {
     align-self: start;
@@ -435,20 +434,6 @@
     gap: 8%;
     padding-block: 75px;
   }
-  .work-hero h1 {
-    font-size: 18vw;
-  }
-  .work-jump {
-    width: 75px;
-    height: 75px;
-  }
-  .work-jump .arrow {
-    width: 35px;
-  }
-  .work-hero-bottom > p {
-    font-size: 12px;
-    max-width: 320px;
-  }
   .experiment-list article {
     grid-template-columns: 30px 0.8fr 1.2fr;
     gap: 20px;
@@ -456,51 +441,54 @@
   .experiment-list h3 {
     font-size: 30px;
   }
-  .experiment-list p {
-    font-size: 12px;
-  }
 }
 @media (max-width: 650px) {
   .experiments-section {
     padding-top: 30px;
   }
   .project-heading {
-    padding-bottom: 22px;
-    padding-top: 40px;
+    padding-block: 26px 8px;
   }
-  #autenticai .project-title-row h2 {
-    font-size: 20vw;
+  .project-index a {
+    grid-template-columns: 20px 1fr auto;
+    gap: 1px 10px;
+    padding-block: 7px;
+  }
+  .project-index .row-index {
+    grid-row: 1 / 3;
+  }
+  .project-index .arrow {
+    grid-area: 1 / 3 / 3;
+    background: var(--project-color);
+  }
+  .project-index span:not(.row-index) {
+    grid-column: 2;
+    font-size: 14px;
   }
   .project-title-row {
     flex-direction: column;
     align-items: flex-start;
-    gap: 20px;
+    gap: 16px;
   }
   .project-title-row h2 {
-    font-size: 27vw;
-    line-height: 0.8;
+    font-size: 21vw;
   }
-  .project-title-row > p {
-    justify-content: space-between;
+  .project-meta {
     width: 100%;
-    padding: 0;
-    display: block;
-    max-width: none;
-    font-size: 11px;
   }
-  .project-title-row > p > span {
-    font-size: 10px;
-    align-self: end;
-    max-width: none;
-    text-align: left;
-    margin-top: 8px;
+  .project-meta > span {
+    margin: 4px 0;
   }
   .project-stage {
     padding: 20px 5% 55px;
   }
   .court-lines {
-    inset: 15px -10% 20px;
-    transform: rotate(-9deg);
+    stroke-width: 3;
+    top: 2%;
+    height: 90%;
+    width: 93%;
+    left: 3.5%;
+    transform: rotate(-4.5deg);
   }
   .project-screen {
     border-width: 3px;
@@ -509,7 +497,6 @@
     transform: rotate(-3deg);
   }
   .screen-bar {
-    font-size: 6px;
     min-height: 32px;
     padding: 0 8px;
   }
@@ -544,40 +531,8 @@
   .project-details h3 {
     font-size: 46px;
   }
-  .project-details > div > p:last-child {
-    font-size: 13px;
-  }
   .feature-list h4 {
     font-size: 22px;
-  }
-  .feature-list p {
-    font-size: 12px;
-  }
-  .work-hero-title {
-    align-items: flex-end;
-    margin: 0 0 24px;
-    gap: 12px;
-  }
-  .work-hero h1 {
-    max-width: 100%;
-    font-size: 19vw;
-  }
-  .work-jump {
-    margin-left: -50px;
-    margin-bottom: 7px;
-    width: 44px;
-    height: 44px;
-  }
-  .work-jump .arrow {
-    width: 24px;
-    height: 24px;
-  }
-  .work-hero-bottom {
-    display: block;
-  }
-  .work-hero-bottom > p {
-    max-width: 380px;
-    font-size: 13px;
   }
   .experiments-heading {
     display: block;
@@ -597,19 +552,12 @@
   .experiment-list article > div {
     grid-column: 2;
   }
-  .experiment-list p {
-    font-size: 13px;
-  }
   .repo-links {
     gap: 5px 15px;
     margin-top: 15px;
   }
   .repo-links a {
-    font-size: 9px;
     min-height: 35px;
-  }
-  .work-hero {
-    padding-block: 35px 45px;
   }
   .project-preview-dialog {
     width: calc(100% - 24px);
@@ -622,10 +570,5 @@
   }
   .preview-caption {
     flex-wrap: wrap;
-  }
-}
-@media (max-width: 360px) {
-  .project-title-row h2 {
-    font-size: 26vw;
   }
 }

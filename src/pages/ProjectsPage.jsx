@@ -9,22 +9,23 @@ export default function ProjectsPage() {
   return (
     <main id="conteudo" tabIndex={-1}>
       <section className="work-hero section">
-        <div className="work-hero-title">
-          <h1 data-reveal="title">PROJETOS<span className="title-dot">.</span></h1>
-          <Link
-            className="work-jump"
-            to="#projetos"
-            aria-label="Explorar projetos"
-          >
-            <Arrow />
-          </Link>
-        </div>
-        <div className="work-hero-bottom" data-reveal>
-          <p>
-            Projetos pessoais e acadêmicos onde testo tecnologias, resolvo
-            problemas e construo aplicações de ponta a ponta.
-          </p>
-        </div>
+        <h1 data-reveal="title">PROJETOS<span className="title-dot">.</span></h1>
+        <nav className="project-index" aria-label="Índice de projetos">
+          {projects.map((project, index) => (
+            <Link
+              key={project.id}
+              to={`#${project.id}`}
+              style={{ '--project-color': project.color }}
+            >
+              <span className="row-index" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <strong>{project.name}</strong>
+              <span>{project.category}</span>
+              <Arrow />
+            </Link>
+          ))}
+        </nav>
       </section>
       <div className="project-collection" id="projetos" tabIndex={-1}>
         {projects.map((project, index) => (

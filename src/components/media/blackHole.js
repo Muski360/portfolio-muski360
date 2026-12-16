@@ -57,8 +57,8 @@ export function createRenderer(canvas) {
   return {
     draw(seconds, progress, trail, compact, height) {
       const count = compact ? 8500 : 24000
-      // Smoothly eclipse the plasma in the first 44% of the scroll.
-      const t = Math.min(1, progress / 0.44)
+      // Hold full brightness for 12% of the hero, then fade to the rim by 44%.
+      const t = Math.min(1, Math.max(0, (progress - 0.12) / 0.32))
       const strength = 1 - t * t * (3 - 2 * t)
       gl.viewport(0, 0, canvas.width, canvas.height)
       for (const { program, uniforms } of [disk, dust]) {

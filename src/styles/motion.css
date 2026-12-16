@@ -30,8 +30,7 @@
   transform: scaleX(1);
 }
 .motion-control,
-.film-pause,
-.work-jump {
+.film-pause {
   transition: background-color var(--motion-fast), color var(--motion-fast);
 }
 .motion-control:not(:disabled):is(:hover, :focus-visible) {
@@ -93,7 +92,6 @@
   [data-motion='playing'] a:focus-visible > .arrow.diagonal {
     transform: translate(3px, -3px) rotate(-45deg);
   }
-  [data-motion='playing'] .work-jump:focus-visible > .arrow,
   [data-motion='playing'] .scroll-cue:focus-visible > .arrow {
     transform: translateY(4px) rotate(90deg);
   }
@@ -116,15 +114,23 @@
     [data-motion='playing'] a:hover > .arrow.diagonal {
       transform: translate(3px, -3px) rotate(-45deg);
     }
-    [data-motion='playing'] .work-jump:hover > .arrow {
-      transform: translateY(4px) rotate(90deg);
-    }
     [data-motion='playing'] .overview-link:hover h2 { transform: translateX(8px); }
     [data-motion='playing'] .overview-link:hover .arrow { transform: rotate(0); }
     [data-motion='playing'] .brand:hover .orbit-mark { transform: rotate(-7deg); }
     [data-motion='playing'] .scroll-cue:is(:hover, :focus-visible) > .arrow { transform: translateY(5px) rotate(90deg); }
   }
 
+  [data-motion='playing'] .court-lines[data-drawn] path {
+    stroke-dasharray: 1;
+    animation: draw-court 800ms 160ms var(--ease-in-out) backwards;
+  }
+  [data-motion='playing'] .court-lines[data-drawn] path:last-child {
+    animation-delay: 660ms;
+    animation-duration: 400ms;
+  }
+  [data-motion='playing'] .project-stage:has(.court-lines[data-drawn]) {
+    animation: settle-screen 520ms 720ms var(--ease-out) backwards;
+  }
   @supports (animation-timeline: view()) {
     @media (min-width: 901px) and (hover: hover) and (pointer: fine) {
       .profile-section, .about-hero { view-timeline-name: --portrait; }
@@ -153,12 +159,20 @@
   }
 }
 
+@keyframes draw-court {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes settle-screen {
+  from { translate: 0 8px; }
+  to { translate: 0 0; }
+}
 @keyframes portrait-depth {
   from { translate: 0 22px; rotate: -1deg; }
   to { translate: 0 -22px; rotate: 1deg; }
 }
 @keyframes screen-depth {
-  from { transform: perspective(1400px) translateY(28px) rotateX(6deg) rotate(-4deg) scale(0.96); }
+  from { transform: perspective(1400px) translateY(var(--entry-lift, 28px)) rotateX(6deg) rotate(-4deg) scale(0.96); }
   to { transform: perspective(1400px) translateY(0) rotateX(0) rotate(-1deg) scale(1); }
 }
 @keyframes court-depth {

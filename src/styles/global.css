@@ -183,7 +183,7 @@ p {
   background: currentColor;
 }
 .eyebrow {
-  font: 10px/1.6 var(--mono);
+  font: 11px/1.6 var(--mono);
   letter-spacing: 0.05em;
 }
 .serif-word {
@@ -219,7 +219,7 @@ h2 .serif-word {
   width: 18px;
 }
 .row-index {
-  font: 10px var(--mono);
+  font: 11px var(--mono);
   color: var(--muted);
 }
 [data-motion='paused'] *,
@@ -249,9 +249,6 @@ h2 .serif-word {
   .section {
     padding-block: 75px;
   }
-  .section-label {
-    font-size: 9px;
-  }
 }
 @media (max-width: 650px) {
   :root {
@@ -262,7 +259,6 @@ h2 .serif-word {
   }
   .section-label {
     gap: 8px;
-    font-size: 9px;
   }
   .label-dot {
     width: 5px;

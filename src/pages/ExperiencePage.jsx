@@ -46,7 +46,12 @@ export default function ExperiencePage() {
 
       <section aria-label="Minhas contribuições">
         {contributions.map(project => (
-          <Link className="contribution" key={project.id} to={`/projetos#${project.id}`}>
+          <Link
+            key={project.id}
+            className="contribution"
+            style={{ '--project-color': project.color }}
+            to={`/projetos#${project.id}`}
+          >
             <div>
               <h2>{project.name}</h2>
               <p className="eyebrow">{project.role}</p>

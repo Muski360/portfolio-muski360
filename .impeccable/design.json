@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T11:49:41Z",
+  "generatedAt": "2026-12-16T12:22:27Z",
   "title": "Design System: MUSKI360",
   "extensions": {
     "colorMeta": {
@@ -108,6 +108,21 @@
           "oklch(86% 0.012 90)",
           "oklch(95% 0.009 90)"
         ]
+      },
+      "autenticai": {
+        "role": "accent",
+        "displayName": "AutenticAI",
+        "canonical": "#2dbbef"
+      },
+      "kernel": {
+        "role": "accent",
+        "displayName": "Kernel",
+        "canonical": "#b6ff3b"
+      },
+      "court": {
+        "role": "accent",
+        "displayName": "Linhas da quadra",
+        "canonical": "#86280f"
       }
     },
     "typographyMeta": {
@@ -126,6 +141,10 @@
       "label": {
         "displayName": "Rótulo",
         "purpose": "Rótulos de seção"
+      },
+      "accent": {
+        "displayName": "Ênfase",
+        "purpose": "Trechos em itálico nos títulos"
       }
     },
     "shadows": [
@@ -155,6 +174,16 @@
         "name": "ease-in-out",
         "value": "cubic-bezier(0.65, 0, 0.35, 1)",
         "purpose": "Curva de aceleração e desaceleração."
+      },
+      {
+        "name": "eclipse-pass",
+        "value": "560ms",
+        "purpose": "Revelar a próxima página com o arco de luz."
+      },
+      {
+        "name": "draw-court",
+        "value": "800ms",
+        "purpose": "Desenhar o perímetro da quadra do Mentup."
       }
     ],
     "breakpoints": [
@@ -183,7 +212,7 @@
       "refersTo": "hero-name",
       "description": "Assinatura da abertura.",
       "html": "<div class=\"ds-name\">MURILO DOVIGO<span>.</span></div>",
-      "css": ".ds-name{background:#030303;color:#f8f6f0;font:800 min(14vw,26svh,315px)/.84 'Muski Title',var(--display,Barlow,Impact,sans-serif);letter-spacing:-.035em;text-align:center;text-shadow:0 2px .1em #321000a3,0 1px .035em #2609009c}.ds-name span{color:var(--orange,#f45b35)}"
+      "css": ".ds-name{background:#030303;color:#f8f6f0;font:600 min(14vw,26svh,315px)/.84 'Muski Title',var(--display,Barlow,Impact,sans-serif);letter-spacing:-.035em;text-align:center;text-shadow:0 2px .1em #321000a3,0 1px .035em #2609009c}.ds-name span{color:var(--orange,#f45b35)}"
     },
     {
       "name": "Projetos",
@@ -219,17 +248,19 @@
     }
   ],
   "narrative": {
-    "northStar": "Órbita",
-    "overview": "Faixas diagonais de gás âmbar contornam o buraco negro atrás do nome de Murilo Dovigo. A órbita laranja da marca acompanha o visitante nas páginas internas.\n\nDepois da abertura, a leitura segue sobre papel claro, com títulos condensados, retrato em preto e branco e as cores próprias de cada projeto.",
+    "northStar": "Eclipse",
+    "overview": "O disco de gás ilumina o lado esquerdo do buraco negro e mergulha em sombra à direita. Dois arcos finos contornam o núcleo atrás do nome de Murilo Dovigo. Na troca de página, um arco de luz revela o próximo destino.\n\nDepois da abertura, a leitura segue sobre papel claro, com títulos condensados, retrato em preto e branco e as cores próprias de cada projeto.",
     "keyCharacteristics": [
       "Nome em primeiro plano com ponto laranja.",
       "Navegação sobre a cena e rolagem livre."
     ],
     "dos": [
-      "Mantenha o foco de teclado visível com contorno de 2px."
+      "Mantenha o foco de teclado visível com contorno de 2px.",
+      "Preserve a rolagem livre e o raio da órbita constante."
     ],
     "donts": [
-      "Mantenha a rolagem livre e o raio da órbita constante."
+      "Evite sobrepor a entrada dos títulos ao eclipse entre páginas.",
+      "Não condicione a leitura, o foco ou o acesso aos projetos ao fim de uma animação."
     ],
     "rules": []
   }

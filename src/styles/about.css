@@ -41,7 +41,7 @@
 .about-portrait figcaption {
   padding: 18px 15px;
   background: var(--orange);
-  font: 9px var(--mono);
+  font: 11px var(--mono);
 }
 .story-section,
 .stack-section {

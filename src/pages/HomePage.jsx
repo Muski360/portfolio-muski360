@@ -62,30 +62,25 @@ export default function HomePage() {
             <Portrait />
             <figcaption>
               <span>MURILO DOVIGO</span>
-              <span>{age} ANOS / SP</span>
+              <span>AMERICANA, SP</span>
             </figcaption>
           </figure>
           <div className="profile-copy">
             <h2 data-reveal="title">
-              Primeiro,
+              DO CLIQUE
               <br />
-              entender.
-              <br />
-              <span className="serif-word">Depois, criar.</span>
+              <span className="serif-word">à resposta.</span>
             </h2>
             <p className="profile-statement">
-              Gosto de entender como as coisas funcionam e criar minha própria
-              versão.
+              Quando edito um vídeo, penso no momento certo de fazer um corte.
+              Quando desenvolvo uma aplicação, penso no que acontece entre um
+              clique e a resposta que aparece na tela.
             </p>
             <div className="profile-detail">
               <p>
                 Sou formado em Desenvolvimento de Sistemas pelo SENAI Americana.
-                Meu foco atual combina React no front-end e Java com Spring Boot
-                no back-end.
-              </p>
-              <p>
-                Também estudo inteligência artificial, automação e novas
-                ferramentas para criar produtos melhores.
+                Uso React na interface e Java com Spring Boot nas APIs.
+                Também estudo inteligência artificial e automação.
               </p>
             </div>
             <div className="profile-actions">

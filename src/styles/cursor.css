@@ -1,7 +1,7 @@
 .orbital-cursor {
   display: none;
   pointer-events: none;
-  --diameter: 32px;
+  --diameter: 26px;
 }
 
 @media (hover: hover) and (pointer: fine) and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
@@ -18,7 +18,7 @@
   }
 
   .orbital-cursor.is-magnetic {
-    --diameter: 46px;
+    --diameter: 34px;
   }
 
   .orbital-cursor > span {
@@ -52,7 +52,7 @@
   }
 
   .cursor-ring {
-    border: 1px solid rgb(255 255 255 / 70%);
+    border: 1px solid rgb(255 255 255 / 50%);
   }
 
   .cursor-satellite::before {

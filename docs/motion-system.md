@@ -1,6 +1,8 @@
 # Motion system
 
-## MUSKI360 orbit — 15 December 2026
+## Eclipse — 16 December 2026
+
+### Opening
 
 The opening uses a full-height black hole behind the HTML heading. The
 prerendered picture selects a portrait or landscape WebP. Both are first
@@ -8,17 +10,21 @@ frames of the same shader, rendered with zero time and scroll progress.
 The home page loads the WebGL 2 renderer only when motion is enabled.
 The static image remains available on context loss or initialization failure.
 
-The orbit keeps its radius and inclination while moving upward at 20% of
-the scroll speed. Plasma and grains fade out over the first 44% of the hero.
-The remaining thin rim fades away by 83%. Reversing direction restores the
-scene at the current scroll position without restarting the orbit.
+The brighter left side and two narrow arcs give the disk an asymmetric
+silhouette. Its radius stays fixed and the center rises at 20% of scroll speed.
+The plasma and grains stay bright until 12% of the hero has scrolled, then
+fade to the rim at 44%. A glint follows the rim clockwise to the edge of the
+profile. The rim fades between 68% and 83%. Reversing scroll retraces the
+same path.
 
 The transparent canvas extends 32% below the opening. A shifting threshold in the gas shader
 reveals the actual profile underneath, including the animated portrait.
 The second draw pass adds 24,000 orbiting grains (8,500 on narrow screens)
-inside the existing alpha mask. A six-point smoothed pointer trail displaces
-existing grains and bends the liquid boundary over the profile. Grain count,
-brightness and size stay independent of the pointer. On hover, the title uses a
+inside the existing alpha mask. Three depth layers vary in speed, size and
+response to the pointer. Six samples bend the grains into a curved wake,
+tilt the gas and grains together, and displace the profile edge. The pointer
+never adds particles. The cursor ring is 26px across and expands to 34px
+on links, with at most 7px of magnetic pull. On hover, the title uses a
 fixed-advance variable subset of Barlow Condensed. The hovered letter
 reaches weight 800, its neighbors reach 680 and all return to 600 on exit.
 This interaction is independent of scroll and the WebGL renderer.
@@ -27,6 +33,42 @@ draws to 60 fps, reduces resolution after sustained slow frames, and suspends
 when the page is hidden or the canvas leaves the viewport. Global pause and
 reduced motion use the static image. Project videos still use their own
 playback controls.
+
+### Page changes
+
+The layout intercepts unmodified clicks and keyboard activation of links
+to another registered route. The View Transitions update commits the
+React Router destination, focus and scroll position before the new snapshot.
+One ellipse moves across both frames in 560ms, from the left on desktop
+and from below up to 650px. Visible headings skip their entrance during
+the reveal. A new destination can interrupt the previous transition.
+
+Back and forward restore the reading position immediately and play a
+300ms light sweep when the path changes. Same-page anchors, downloads,
+external links and the Mentup dialog keep their own behavior. Browsers
+without View Transitions, global pause and reduced motion use direct
+navigation. Prerendered links also work without JavaScript.
+
+### Mentup
+
+The three index links target focusable project sections. The first time
+the court enters the viewport, two paths trace its perimeter in 800ms
+after a 160ms delay. The center line draws over 400ms starting at 660ms.
+At 720ms the stage settles by 8px over 520ms. The screen keeps its
+independent scroll depth on wide screens with a fine pointer. The SVG
+is fully drawn by default, including when motion is disabled.
+
+### Local verification
+
+- Reviewed five pages at 11 widths from 320 to 1920px in Chrome. Checked
+  route navigation and history in Playwright Firefox and WebKit as well.
+- Ran axe on all five pages at 1366 × 768 and 390 × 844 with reduced
+  motion. All ten scans returned zero violations.
+- Checked keyboard navigation, menu and preview focus, interruption,
+  pause, touch emulation, PDF download and the no-JavaScript, no-WebGL
+  and no-View-Transitions fallbacks. Mobile checks used desktop hardware.
+- Local comparison captures and recordings are in
+  `.design-review/eclipse/`. They stay outside the production build.
 
 ## Previous implementation — 28 September 2026
 
@@ -58,7 +100,7 @@ Observers, listeners and pending pointer frames are removed on teardown;
 completed entrance effects are released. No continuous JavaScript animation
 loop was added.
 
-## Verification
+### Historical verification (September 2026)
 
 - `npm run lint`, `npm run build`, and `git diff --check` passed.
 - Chrome: **92/92** behavioral, fallback and layout checks passed. Five routes
